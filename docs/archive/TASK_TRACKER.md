@@ -6,7 +6,7 @@ Last updated: 2026-12-01 (V2)
 
 | # | Workstream | Evidence |
 |---|---|---|
-| 1 | Codebase audit | `docs/v2/AUDIT_REPORT.md` - 16 findings, all closed or documented |
+| 1 | Codebase audit | `docs/archive/AUDIT_REPORT.md` - 16 findings, all closed or documented |
 | 2 | Analytical validation | `reports/validation/` - 22 reconciliation checks (0 failures), 12 leakage checks (0 failures), 13/13 notebooks executed, 34/34 queries |
 | 3 | Advanced dashboard | `dashboards/index.html` - 9 sections, filter bar over an 11,657-row cube, per-panel CSV export, screenshots in `docs/img/` |
 | 4 | Streamlit application | `application/frontend/app.py` - 10 sections, global filters, deep links, exports; screenshots in `docs/img/` |

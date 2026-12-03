@@ -7,7 +7,7 @@ two projects disagreed.
 ## Phase 1 - Comparative audit (done before any integration)
 
 Deliverables: `COMPARATIVE_ARCHITECTURE.md`, `COMPONENT_SELECTION_MATRIX.md`,
-`INTEGRATION_PLAN.md` (this file), `DUPLICATION_REPORT.md`.
+`INTEGRATION_PLAN.md` (this file), `docs/archive/DUPLICATION_REPORT.md`.
 Both codebases were unpacked and read; Project B was re-executed to have a
 verified baseline before anything was changed.
 
@@ -65,8 +65,7 @@ Power BI: a full PBIP project, 8 pages, 29 tables, 22 measures
 
 ## Phase 7 - Testing
 
-53 tests, all passing: 38 carried from V2 (still green after the integration) and
-15 new ones covering the imported tables, the P&L arithmetic, the metric bridge,
+66 tests in the suite today, of which 15 are new in V3, covering the imported tables, the P&L arithmetic, the metric bridge,
 the intelligence marts and the PBIP structure.
 
 ## Decisions where the projects disagreed

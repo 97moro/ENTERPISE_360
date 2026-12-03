@@ -2,7 +2,7 @@
 
 **Audit type:** Read-only, live verification
 **Audit date:** 2026-12-02
-**Project:** `D:\43\ENTERPRISE_360`
+**Project:** local project workspace (absolute path omitted)
 **Verdict mode:** Portfolio/readiness assessment
 
 ## Executive Summary

@@ -16,11 +16,28 @@ service.
 
 ![Executive dashboard](docs/img/dashboard_executive.png)
 
+## See it in two minutes
+
+You do not need to download the Olist dataset to see the result. The finished
+dashboard is committed to the repo as one static file, `dashboards/executive/index.html`.
+
+- **Live page (GitHub Pages):** https://97moro.github.io/ENTERPISE_360/ (works once Pages is enabled for the repo, see `.github/workflows/pages.yml`).
+- **One command, locally:** after cloning, run
+
+  ```bash
+  python -m http.server 8000 --directory dashboards/executive
+  ```
+
+  then open http://localhost:8000. Opening `dashboards/executive/index.html` directly in a browser also works.
+  The page loads Plotly from a CDN, so it needs an internet connection.
+
+The full pipeline (`make data`, `make db`, ...) is only needed to rebuild the numbers; see [Quick start](#quick-start).
+
 
 ## V2 - client-ready upgrade
 
 V2 did not rebuild the project; it audited, validated and hardened it. Read the
-audit before the numbers: [`docs/v2/AUDIT_REPORT.md`](docs/v2/AUDIT_REPORT.md).
+audit before the numbers: [`docs/archive/AUDIT_REPORT.md`](docs/archive/AUDIT_REPORT.md).
 
 What changed, in one screen:
 
@@ -55,7 +72,7 @@ Read the audit before the code:
 [comparative architecture](docs/v3/COMPARATIVE_ARCHITECTURE.md) ·
 [component selection](docs/v3/COMPONENT_SELECTION_MATRIX.md) ·
 [integration plan](docs/v3/INTEGRATION_PLAN.md) ·
-[duplication report](docs/v3/DUPLICATION_REPORT.md) ·
+[duplication report](docs/archive/DUPLICATION_REPORT.md) ·
 [metric dictionary](docs/v3/METRIC_DICTIONARY.md) ·
 [validation](docs/v3/V3_VALIDATION_REPORT.md) ·
 [Power BI guide](docs/v3/POWERBI_V3_GUIDE.md).
@@ -72,13 +89,13 @@ New in V3: five marts (`mart_financial_pnl`, `mart_inventory_health`,
 P&L, an Inventory intelligence page in the app, a 16-check Data Quality Centre,
 a full Power BI project (PBIP, 8 pages), and 15 V3-specific tests. The latest
 recorded audit reports 66 tests passing; see
-[`FINAL_AUDIT_REPORT.md`](FINAL_AUDIT_REPORT.md) for its evidence and limitations.
+[`docs/archive/FINAL_AUDIT_REPORT.md`](docs/archive/FINAL_AUDIT_REPORT.md) for its evidence and limitations.
 
 | | V2 | V3 |
 |---|---|---|
 | SQL queries | 34 | 40 |
 | Marts | 25 | 30 |
-| Tests | 38 | 53 |
+| Tests | 38 | 66 |
 | Synthetic tables | 3 | 7 (registered, flagged) |
 | Power BI | specs + DAX + theme | PBIP project: 29 tables, 22 measures, 8 pages |
 | Financials | contribution model | + order-level ledger P&L (synthetic costs, real revenue) |
@@ -152,7 +169,8 @@ data/raw/*.csv ──► PostgreSQL staging (all TEXT, faithful copy)
 | `powerbi/` | DAX measure library, theme, exported datasets |
 | `deploy/` | Dockerfile, compose stack, entrypoint, env template |
 | `presentation/` | client deck generated from the artefacts |
-| `docs/v2/` | audit, validation, operations/security, Power BI guide |
+| `docs/v2/` | validation, operations/security, Power BI guide |
+| `docs/archive/` | internal process records: audit and release reports, task tracker, master plan, duplication report |
 | `docs/v3/` | V3 architecture, integration, metric and validation documentation |
 
 ## Quick start
@@ -269,10 +287,16 @@ The project distinguishes observed transaction data from explicitly synthetic
 financial and operational assumptions, and documents data quality, model limits,
 and deployment requirements.
 
+## Author
+
+**Author:** Ahmed Samir
+
+- **LinkedIn:** [Ahmed Samir](https://www.linkedin.com/in/ahmedsamirr-va/)
+- **Email:** [97ahmedsamirr@gmail.com](mailto:97ahmedsamirr@gmail.com)
+
 ## About
 
 Portfolio project: business intelligence, data engineering and predictive analytics.
-Add verified public contact links only when the repository owner chooses to share them.
 
 Data: [Brazilian E-Commerce Public Dataset by Olist](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce).
 Code: MIT.

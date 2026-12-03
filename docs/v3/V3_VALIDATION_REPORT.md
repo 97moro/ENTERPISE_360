@@ -15,7 +15,7 @@ fastapi 0.162. No Power BI Desktop, no Docker, no Windows.
 | 5 | 30 marts built | `python -m src.transformation.build_marts`, 8.7 s |
 | 6 | 40 SQL queries executed and exported | `python -m src.analytics.run_sql_library`, 40/40 non-empty, 2.7 s |
 | 7 | Reconciliation | `python -m src.validation.reconcile_metrics`: 22 checks, 0 failures |
-| 8 | Tests | `python -m unittest discover -s tests`: 53 tests, OK, 4.3 s (38 carried from V2 + 15 new) |
+| 8 | Tests | `python -m unittest discover -s tests`: 66 test functions in `tests/` today, 15 of them new in V3 |
 | 9 | Metric bridge | reproduces 13,541,712.78 / 15,786,203.57 / 13,372,225.55 / 13,221,498.11 to the cent |
 | 10 | P&L arithmetic | revenue - cogs - shipping - fee - tax - refunds = operating profit, checked row by row in a test |
 | 11 | PBIP structure | 29 tables, 22 measures, 8 pages, 44 visuals; every visual reference resolves to an exported column or a defined measure (test) |

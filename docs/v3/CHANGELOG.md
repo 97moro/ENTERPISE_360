@@ -23,7 +23,7 @@ Everything here was run in this environment; the tests that cover it are in
 - `powerbi/ENTERPRISE_360_V3/` - 29 tables, 22 measures, 9 relationships, 8 pages, 44 visuals
 
 ## Tests and docs
-- `tests/test_v3.py` - 15 tests (38 -> 53)
+- `tests/test_v3.py` - 15 tests (suite total is now 66)
 - `tests/test_v2.py` - query count 34 -> 40
 - `docs/v3/*` - the audit set, validation report and Power BI guide
 - `Makefile` - `make pbip`

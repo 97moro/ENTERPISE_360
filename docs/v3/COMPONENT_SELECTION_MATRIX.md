@@ -27,7 +27,7 @@ never merge whole directories.
 | Streamlit app | B | **keep, extended** | 10 pages -> 11: new Inventory intelligence page, ledger P&L on Financial, scorecard on Data quality |
 | FastAPI service | B | **keep** | Parameterised queries, key option, whitelisted export (A's has no API security notes) |
 | Docker / deployment | B | **keep** | A has none |
-| Tests | B | **keep, extended** | 38 -> 53: 15 new tests for the imported tables, marts, bridge and PBIP structure |
+| Tests | B | **keep, extended** | 38 -> 66: includes 15 new tests for the imported tables, marts, bridge and PBIP structure |
 | Documentation | B | **keep, extended** | B's audit/validation/operations docs plus the V3 set in `docs/v3/` |
 | Company frame | B | **keep** | "Aurora Commerce Group". A's "Atlas Retail Group" retired (see INTEGRATION_PLAN, decision 1) |
 | Client deck | B | **keep** | `presentation/ENTERPRISE_360_V2_DECK.pptx`; not rebuilt for V3 (untested change, documented) |

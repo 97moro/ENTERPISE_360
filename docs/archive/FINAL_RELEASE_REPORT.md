@@ -1,7 +1,7 @@
 # ENTERPRISE 360 - Final Release Report
 
 **Report date:** 2026-12-03
-**Workspace:** `D:\43\ENTERPRISE_360`
+**Workspace:** local project workspace (absolute path omitted)
 **Decision:** **Ready as a portfolio/source-release project; not yet fully verified for public production deployment.**
 
 ## 1. Project state before this release pass
