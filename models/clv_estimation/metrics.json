@@ -1,0 +1,100 @@
+{
+  "model": "180-day customer value (hurdle: P(repeat) x E[spend | repeat])",
+  "target": "revenue in the 180 days after the first order",
+  "train_rows": 50739,
+  "test_rows": 7406,
+  "mean_actual_180d_revenue": 4.5,
+  "share_of_customers_with_future_revenue_pct": 3.29,
+  "candidates": {
+    "zero": {
+      "rows": 7406,
+      "mean_actual": 4.497,
+      "mean_predicted": 0.0,
+      "mae": 4.497,
+      "rmse": 37.75,
+      "r2": -0.0144,
+      "spearman": NaN,
+      "mae_baseline": 4.497,
+      "beats_baseline": false,
+      "top10pct_capture_pct": 7.45
+    },
+    "repeat_value": {
+      "rows": 7406,
+      "mean_actual": 4.497,
+      "mean_predicted": 126.944,
+      "mae": 125.999,
+      "rmse": 209.505,
+      "r2": -30.2433,
+      "spearman": -0.0116,
+      "mae_baseline": 4.497,
+      "beats_baseline": false,
+      "top10pct_capture_pct": 16.13
+    },
+    "hgb_direct": {
+      "rows": 7406,
+      "mean_actual": 4.497,
+      "mean_predicted": 0.135,
+      "mae": 4.623,
+      "rmse": 37.731,
+      "r2": -0.0134,
+      "spearman": 0.0476,
+      "mae_baseline": 4.497,
+      "beats_baseline": false,
+      "top10pct_capture_pct": 20.47
+    },
+    "hurdle": {
+      "rows": 7406,
+      "mean_actual": 4.497,
+      "mean_predicted": 2.7,
+      "mae": 7.013,
+      "rmse": 37.496,
+      "r2": -0.0008,
+      "spearman": 0.0195,
+      "mae_baseline": 4.497,
+      "beats_baseline": false,
+      "top10pct_capture_pct": 17.99
+    }
+  },
+  "best_by_mae": "zero",
+  "cv": {
+    "folds": [
+      {
+        "fold": 1,
+        "valid_rows": 10148,
+        "mae": 0.268,
+        "r2": 0.0032
+      },
+      {
+        "fold": 2,
+        "valid_rows": 10148,
+        "mae": 0.235,
+        "r2": -0.0006
+      },
+      {
+        "fold": 3,
+        "valid_rows": 10148,
+        "mae": 0.231,
+        "r2": -0.0024
+      }
+    ],
+    "mean_mae": 0.245,
+    "mean_r2": 0.0001
+  },
+  "mae": 7.013,
+  "mae_naive_baseline": 125.999,
+  "mae_zero_baseline": 4.497,
+  "r2": -0.0008,
+  "top10pct_capture_of_future_revenue_pct": 17.99,
+  "production_candidate": "zero",
+  "decision": {
+    "use_for_value_forecast": false,
+    "use_for_ranking": true,
+    "rule": "value forecasts need MAE below the zero baseline; ranking needs the top decile to capture clearly more than 10% of future revenue"
+  },
+  "limitations": [
+    "Target is a 180-day window, not a lifetime: true CLV needs years of history.",
+    "97% of customers buy once, so most of the target is zero and MAE is dominated by zeros.",
+    "Costs are synthetic, so this is revenue-based value, not profit-based value.",
+    "Censoring: customers acquired late in the window cannot show a full 180 days."
+  ]
+}

@@ -1,0 +1,184 @@
+table fact_orders
+	lineageTag: 038b2da7-d6ee-4da7-97a9-7838908df0bd
+
+	measure 'Product Revenue' = SUM ( fact_order_items[price] )
+		formatString: #,0.00
+		lineageTag: 21da3f10-bc4b-4411-81f1-79360bf455ca
+
+	measure 'Freight Revenue' = SUM ( fact_order_items[freight_value] )
+		formatString: #,0.00
+		lineageTag: 66d28a8d-2d9a-4325-9091-e1ed7a9ea549
+
+	measure 'GMV' = [Product Revenue] + [Freight Revenue]
+		formatString: #,0.00
+		lineageTag: 694ebd21-9f64-448f-9d80-94a9be57b893
+
+	measure 'Orders' = DISTINCTCOUNT ( fact_orders[order_id] )
+		formatString: #,0
+		lineageTag: 98e890da-407d-455e-a232-ad26954c6410
+
+	measure 'Customers' = DISTINCTCOUNT ( fact_orders[customer_key] )
+		formatString: #,0
+		lineageTag: fe481303-c803-4ea2-8f23-92eb5d25a582
+
+	measure 'Items Sold' = COUNTROWS ( fact_order_items )
+		formatString: #,0
+		lineageTag: c9360863-90fd-42ec-bdbd-e78608487bf3
+
+	measure 'AOV' = DIVIDE ( [Product Revenue], [Orders] )
+		formatString: #,0.00
+		lineageTag: ed11a761-edbf-4c61-9ec3-f1443dde5b08
+
+	measure 'Late Rate %' = DIVIDE ( CALCULATE ( COUNTROWS ( fact_orders ), fact_orders[is_late] = TRUE ), CALCULATE ( COUNTROWS ( fact_orders ), NOT ISBLANK ( fact_orders[is_late] ) ) )
+		formatString: 0.0%
+		lineageTag: 97d7b353-e340-4433-8129-adfbdfafae99
+
+	measure 'Avg Delivery Days' = AVERAGE ( fact_orders[delivery_days] )
+		formatString: 0.0
+		lineageTag: 0f492557-e07a-4c19-8f43-14eac4b86519
+
+	measure 'Avg Review' = AVERAGE ( fact_orders[review_score] )
+		formatString: 0.00
+		lineageTag: 3c509b81-d9e6-440e-8137-7648f1356fba
+
+	measure 'Repeat Rate %' = DIVIDE ( CALCULATE ( DISTINCTCOUNT ( fact_orders[customer_key] ), FILTER ( VALUES ( fact_orders[customer_key] ), CALCULATE ( COUNTROWS ( fact_orders ) ) > 1 ) ), [Customers] )
+		formatString: 0.0%
+		lineageTag: a5458b1b-3fc3-4c61-bdb2-912789b16fb6
+
+	column order_id
+		dataType: string
+		lineageTag: 6cce98e9-1134-4b03-9861-c099e4da8732
+		summarizeBy: none
+		sourceColumn: order_id
+
+	column customer_key
+		dataType: string
+		lineageTag: 3078891a-93d5-4ef8-8724-a8e600d04c22
+		summarizeBy: none
+		sourceColumn: customer_key
+
+	column date_key
+		dataType: string
+		lineageTag: 1db502bb-cb18-440e-9e6b-b097ab0cceab
+		summarizeBy: none
+		sourceColumn: date_key
+
+	column order_status
+		dataType: string
+		lineageTag: e3996660-57eb-4306-8053-5727b025cc05
+		summarizeBy: none
+		sourceColumn: order_status
+
+	column purchase_ts
+		dataType: string
+		lineageTag: 2b84346c-2101-48e0-a170-fda1ff34b2b6
+		summarizeBy: none
+		sourceColumn: purchase_ts
+
+	column delivered_ts
+		dataType: string
+		lineageTag: 79534dee-8598-439e-bb42-385fcdd99c58
+		summarizeBy: none
+		sourceColumn: delivered_ts
+
+	column estimated_ts
+		dataType: string
+		lineageTag: 91b400c3-bfa0-4557-86b7-25c889010c53
+		summarizeBy: none
+		sourceColumn: estimated_ts
+
+	column delivery_days
+		dataType: double
+		lineageTag: cc90573d-44bc-4237-9945-926c1cb69f9e
+		summarizeBy: sum
+		sourceColumn: delivery_days
+
+	column days_vs_estimate
+		dataType: double
+		lineageTag: 8ddea0a4-8169-47bc-8e90-4ef5b30e6a7c
+		summarizeBy: sum
+		sourceColumn: days_vs_estimate
+
+	column is_late
+		dataType: string
+		lineageTag: bcd68c35-f45d-4172-8811-5117e889d623
+		summarizeBy: none
+		sourceColumn: is_late
+
+	column item_lines
+		dataType: double
+		lineageTag: 5b7c8d6e-3ab4-4284-a8d5-12e78cc9d3bd
+		summarizeBy: sum
+		sourceColumn: item_lines
+
+	column product_revenue
+		dataType: double
+		lineageTag: 8c740c56-a7b2-4495-bbd0-567c429cc230
+		summarizeBy: sum
+		sourceColumn: product_revenue
+
+	column freight_revenue
+		dataType: double
+		lineageTag: b2d64bb7-d24b-4f80-8f39-0622a6463b1d
+		summarizeBy: sum
+		sourceColumn: freight_revenue
+
+	column gmv
+		dataType: double
+		lineageTag: abb0c5ca-1b84-4597-8c72-8c15245a06f5
+		summarizeBy: sum
+		sourceColumn: gmv
+
+	column payment_total
+		dataType: double
+		lineageTag: f18c3fa1-a3a7-4546-a3e4-a802bb249625
+		summarizeBy: sum
+		sourceColumn: payment_total
+
+	column max_installments
+		dataType: double
+		lineageTag: 7728c964-83cf-43ac-8154-58adf65ac2d8
+		summarizeBy: sum
+		sourceColumn: max_installments
+
+	column primary_payment_type
+		dataType: string
+		lineageTag: c51772ad-7653-45ba-8ddb-2c8f207ad80c
+		summarizeBy: none
+		sourceColumn: primary_payment_type
+
+	column review_score
+		dataType: double
+		lineageTag: e5cc1f93-b11b-4e30-a21b-338838d1d0e9
+		summarizeBy: sum
+		sourceColumn: review_score
+
+	column customer_state
+		dataType: string
+		lineageTag: 00ec19f3-7d3c-4ac3-bdba-d13dd9935e33
+		summarizeBy: none
+		sourceColumn: customer_state
+
+	column seller_state_main
+		dataType: string
+		lineageTag: 7f9cd226-4aa4-47ca-bc91-0ea5adcf6906
+		summarizeBy: none
+		sourceColumn: seller_state_main
+
+	column customer_zip_prefix
+		dataType: int64
+		lineageTag: 5e739c53-8ae1-4c63-8d77-837a03d8de2f
+		summarizeBy: sum
+		sourceColumn: customer_zip_prefix
+
+	partition fact_orders = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "/fact_orders.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"order_id", type text}, {"customer_key", type text}, {"date_key", type text}, {"order_status", type text}, {"purchase_ts", type text}, {"delivered_ts", type text}, {"estimated_ts", type text}, {"delivery_days", type number}, {"days_vs_estimate", type number}, {"is_late", type text}, {"item_lines", type number}, {"product_revenue", type number}, {"freight_revenue", type number}, {"gmv", type number}, {"payment_total", type number}, {"max_installments", type number}, {"primary_payment_type", type text}, {"review_score", type number}, {"customer_state", type text}, {"seller_state_main", type text}, {"customer_zip_prefix", Int64.Type}})
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

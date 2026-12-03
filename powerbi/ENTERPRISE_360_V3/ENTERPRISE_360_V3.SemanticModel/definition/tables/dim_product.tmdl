@@ -1,0 +1,80 @@
+table dim_product
+	lineageTag: be894ed7-f720-4bcb-87ef-9faed6cd9ae0
+
+	column product_key
+		dataType: string
+		lineageTag: f1907fbf-02c4-4cf9-a27f-2de00034fdaa
+		summarizeBy: none
+		sourceColumn: product_key
+
+	column category_pt
+		dataType: string
+		lineageTag: 88a7fb29-41d4-4f06-994f-207966825510
+		summarizeBy: none
+		sourceColumn: category_pt
+
+	column category_en
+		dataType: string
+		lineageTag: 7322890f-4948-4fbb-9fdd-8ebb90c7ed18
+		summarizeBy: none
+		sourceColumn: category_en
+
+	column weight_g
+		dataType: double
+		lineageTag: 85406e5c-d963-49d4-b59e-8613a1464f07
+		summarizeBy: sum
+		sourceColumn: weight_g
+
+	column length_cm
+		dataType: double
+		lineageTag: 281cda3a-e8eb-4378-9da3-d1dc3627d59f
+		summarizeBy: sum
+		sourceColumn: length_cm
+
+	column height_cm
+		dataType: double
+		lineageTag: 7279df2a-5ba0-40f0-a3b0-cdb7c45fc6ad
+		summarizeBy: sum
+		sourceColumn: height_cm
+
+	column width_cm
+		dataType: double
+		lineageTag: b5d08fd0-68ba-4b25-866f-039effccfe56
+		summarizeBy: sum
+		sourceColumn: width_cm
+
+	column photos_qty
+		dataType: double
+		lineageTag: d1b12c7e-d55b-489d-9d4d-dc2920d085c4
+		summarizeBy: sum
+		sourceColumn: photos_qty
+
+	column name_length
+		dataType: double
+		lineageTag: 088a18a4-29e8-4979-a2ae-97cb482af776
+		summarizeBy: sum
+		sourceColumn: name_length
+
+	column description_length
+		dataType: double
+		lineageTag: c00ca1dc-cf16-4ef6-8e1a-14953bf38914
+		summarizeBy: sum
+		sourceColumn: description_length
+
+	column volume_cm3
+		dataType: double
+		lineageTag: f5a9217a-935e-4f81-a9de-8b075a525c6d
+		summarizeBy: sum
+		sourceColumn: volume_cm3
+
+	partition dim_product = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "/dim_product.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"product_key", type text}, {"category_pt", type text}, {"category_en", type text}, {"weight_g", type number}, {"length_cm", type number}, {"height_cm", type number}, {"width_cm", type number}, {"photos_qty", type number}, {"name_length", type number}, {"description_length", type number}, {"volume_cm3", type number}})
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

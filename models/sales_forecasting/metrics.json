@@ -1,0 +1,179 @@
+{
+  "model": "production forecaster: mean_4_weeks",
+  "target": "weekly revenue",
+  "weeks_of_history": 87,
+  "evaluation": "rolling origin, 4 folds x 12 weeks (no random split)",
+  "horizon_weeks": 12,
+  "folds": 4,
+  "candidates": {
+    "gbm_recursive": {
+      "mean_wape": 27.09,
+      "sd_wape": 12.66,
+      "folds": [
+        {
+          "fold": 1,
+          "from": "39",
+          "to": "50",
+          "wape": 42.64
+        },
+        {
+          "fold": 2,
+          "from": "51",
+          "to": "62",
+          "wape": 18.52
+        },
+        {
+          "fold": 3,
+          "from": "63",
+          "to": "74",
+          "wape": 15.18
+        },
+        {
+          "fold": 4,
+          "from": "75",
+          "to": "86",
+          "wape": 32.0
+        }
+      ]
+    },
+    "holt_damped": {
+      "mean_wape": 20.92,
+      "sd_wape": 10.47,
+      "folds": [
+        {
+          "fold": 1,
+          "from": "39",
+          "to": "50",
+          "wape": 28.55
+        },
+        {
+          "fold": 2,
+          "from": "51",
+          "to": "62",
+          "wape": 11.74
+        },
+        {
+          "fold": 3,
+          "from": "63",
+          "to": "74",
+          "wape": 12.08
+        },
+        {
+          "fold": 4,
+          "from": "75",
+          "to": "86",
+          "wape": 31.33
+        }
+      ]
+    },
+    "last_value": {
+      "mean_wape": 26.72,
+      "sd_wape": 10.57,
+      "folds": [
+        {
+          "fold": 1,
+          "from": "39",
+          "to": "50",
+          "wape": 26.2
+        },
+        {
+          "fold": 2,
+          "from": "51",
+          "to": "62",
+          "wape": 39.26
+        },
+        {
+          "fold": 3,
+          "from": "63",
+          "to": "74",
+          "wape": 13.46
+        },
+        {
+          "fold": 4,
+          "from": "75",
+          "to": "86",
+          "wape": 27.95
+        }
+      ]
+    },
+    "mean_4_weeks": {
+      "mean_wape": 19.91,
+      "sd_wape": 8.83,
+      "folds": [
+        {
+          "fold": 1,
+          "from": "39",
+          "to": "50",
+          "wape": 27.14
+        },
+        {
+          "fold": 2,
+          "from": "51",
+          "to": "62",
+          "wape": 12.55
+        },
+        {
+          "fold": 3,
+          "from": "63",
+          "to": "74",
+          "wape": 12.0
+        },
+        {
+          "fold": 4,
+          "from": "75",
+          "to": "86",
+          "wape": 27.95
+        }
+      ]
+    },
+    "seasonal_naive_52": {
+      "mean_wape": 37.51,
+      "sd_wape": 21.45,
+      "folds": [
+        {
+          "fold": 1,
+          "from": "39",
+          "to": "50",
+          "wape": 28.18
+        },
+        {
+          "fold": 2,
+          "from": "51",
+          "to": "62",
+          "wape": 11.61
+        },
+        {
+          "fold": 3,
+          "from": "63",
+          "to": "74",
+          "wape": 56.06
+        },
+        {
+          "fold": 4,
+          "from": "75",
+          "to": "86",
+          "wape": 54.19
+        }
+      ]
+    }
+  },
+  "best_model": "mean_4_weeks",
+  "best_mean_wape": 19.91,
+  "gbm_mean_wape": 27.09,
+  "last_value_mean_wape": 26.72,
+  "model_beats_baseline": true,
+  "gbm_beats_baseline": false,
+  "wape_model": 27.95,
+  "wape_last_value": 27.95,
+  "wape_4week_mean": 27.95,
+  "wape_gbm": 32.0,
+  "holdout_start": "2018-06-11",
+  "holdout_end": "2018-08-27",
+  "recommendation": "Use mean_4_weeks. It wins the rolling-origin comparison with mean WAPE 19.9%. The gradient-boosting model does not beat the naive baseline and is not shipped as the production forecaster.",
+  "limitations": [
+    "87 weeks of history is barely one annual cycle; seasonality cannot be estimated.",
+    "No marketing, price, holiday or macro regressors exist for the real data.",
+    "Short horizons only (2-6 weeks); longer horizons are scenarios, not forecasts.",
+    "Revenue is measured on purchase date, so late-arriving order adjustments are ignored."
+  ]
+}

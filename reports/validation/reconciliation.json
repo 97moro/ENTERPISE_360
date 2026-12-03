@@ -1,0 +1,182 @@
+{
+  "generated_at": "2026-12-02T17:27:37",
+  "checks": [
+    {
+      "metric": "orders_in_window",
+      "raw_csv": 99092,
+      "warehouse": 99092,
+      "abs_diff": 0.0,
+      "tolerance": 0,
+      "status": "PASS"
+    },
+    {
+      "metric": "product_revenue",
+      "raw_csv": 13541712.78,
+      "warehouse": 13541712.78,
+      "abs_diff": 0.0,
+      "tolerance": 1.0,
+      "status": "PASS"
+    },
+    {
+      "metric": "freight_revenue",
+      "raw_csv": 2244490.79,
+      "warehouse": 2244490.79,
+      "abs_diff": 0.0,
+      "tolerance": 1.0,
+      "status": "PASS"
+    },
+    {
+      "metric": "gmv",
+      "raw_csv": 15786203.57,
+      "warehouse": 15786203.57,
+      "abs_diff": 0.0,
+      "tolerance": 1.0,
+      "status": "PASS"
+    },
+    {
+      "metric": "item_lines",
+      "raw_csv": 112279,
+      "warehouse": 112279,
+      "abs_diff": 0.0,
+      "tolerance": 0,
+      "status": "PASS"
+    },
+    {
+      "metric": "customers",
+      "raw_csv": 95774,
+      "warehouse": 95774,
+      "abs_diff": 0.0,
+      "tolerance": 0,
+      "status": "PASS"
+    },
+    {
+      "metric": "avg_review_score",
+      "raw_csv": 4.0885,
+      "warehouse": 4.09,
+      "abs_diff": 0.0015,
+      "tolerance": 0.01,
+      "status": "PASS"
+    },
+    {
+      "metric": "late_rate_pct",
+      "raw_csv": 8.1317,
+      "warehouse": 8.13,
+      "abs_diff": 0.0017,
+      "tolerance": 0.05,
+      "status": "PASS"
+    },
+    {
+      "metric": "repeat_customer_rate_pct",
+      "raw_csv": 3.1063,
+      "warehouse": 3.11,
+      "abs_diff": 0.0037,
+      "tolerance": 0.05,
+      "status": "PASS"
+    },
+    {
+      "metric": "top5_categories[health_beauty]",
+      "raw_csv": 1253993.86,
+      "warehouse": 1253993.86,
+      "abs_diff": 0.0,
+      "tolerance": 1.0,
+      "status": "PASS"
+    },
+    {
+      "metric": "top5_categories[watches_gifts]",
+      "raw_csv": 1201645.44,
+      "warehouse": 1201645.44,
+      "abs_diff": 0.0,
+      "tolerance": 1.0,
+      "status": "PASS"
+    },
+    {
+      "metric": "top5_categories[bed_bath_table]",
+      "raw_csv": 1036509.69,
+      "warehouse": 1036509.69,
+      "abs_diff": 0.0,
+      "tolerance": 1.0,
+      "status": "PASS"
+    },
+    {
+      "metric": "top5_categories[sports_leisure]",
+      "raw_csv": 984715.33,
+      "warehouse": 984715.33,
+      "abs_diff": 0.0,
+      "tolerance": 1.0,
+      "status": "PASS"
+    },
+    {
+      "metric": "top5_categories[computers_accessories]",
+      "raw_csv": 910555.0,
+      "warehouse": 910555.0,
+      "abs_diff": 0.0,
+      "tolerance": 1.0,
+      "status": "PASS"
+    },
+    {
+      "metric": "top5_states[SP]",
+      "raw_csv": 5188099.23,
+      "warehouse": 5188099.23,
+      "abs_diff": 0.0,
+      "tolerance": 1.0,
+      "status": "PASS"
+    },
+    {
+      "metric": "top5_states[RJ]",
+      "raw_csv": 1812846.22,
+      "warehouse": 1812846.22,
+      "abs_diff": 0.0,
+      "tolerance": 1.0,
+      "status": "PASS"
+    },
+    {
+      "metric": "top5_states[MG]",
+      "raw_csv": 1580496.82,
+      "warehouse": 1580496.82,
+      "abs_diff": 0.0,
+      "tolerance": 1.0,
+      "status": "PASS"
+    },
+    {
+      "metric": "top5_states[RS]",
+      "raw_csv": 746162.4,
+      "warehouse": 746162.4,
+      "abs_diff": 0.0,
+      "tolerance": 1.0,
+      "status": "PASS"
+    },
+    {
+      "metric": "top5_states[PR]",
+      "raw_csv": 681068.25,
+      "warehouse": 681068.25,
+      "abs_diff": 0.0,
+      "tolerance": 1.0,
+      "status": "PASS"
+    },
+    {
+      "metric": "monthly_revenue_sample[2017-01]",
+      "raw_csv": 120312.87,
+      "warehouse": 120312.87,
+      "abs_diff": 0.0,
+      "tolerance": 1.0,
+      "status": "PASS"
+    },
+    {
+      "metric": "monthly_revenue_sample[2017-11]",
+      "raw_csv": 1010271.37,
+      "warehouse": 1010271.37,
+      "abs_diff": 0.0,
+      "tolerance": 1.0,
+      "status": "PASS"
+    },
+    {
+      "metric": "monthly_revenue_sample[2018-08]",
+      "raw_csv": 854686.33,
+      "warehouse": 854686.33,
+      "abs_diff": 0.0,
+      "tolerance": 1.0,
+      "status": "PASS"
+    }
+  ],
+  "failures": []
+}

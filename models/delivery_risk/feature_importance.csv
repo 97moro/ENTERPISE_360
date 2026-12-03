@@ -1,0 +1,16 @@
+feature,importance_mean,importance_sd
+promised_days,0.21553,0.01092
+customer_state,0.04111,0.00461
+freight_revenue,0.01526,0.00209
+distinct_sellers,0.00866,0.00359
+max_installments,0.00361,0.00032
+primary_payment_type,0.00251,0.00243
+same_state,0.00208,0.00073
+seller_state_main,0.00185,0.00234
+item_lines,0.00149,0.00233
+product_revenue,0.00136,0.0015
+purchase_month,-0.00012,0.00016
+purchase_hour,-0.00057,0.00056
+purchase_dow,-0.00068,0.00057
+freight_ratio,-0.00142,0.00039
+category_en,-0.00492,0.00877

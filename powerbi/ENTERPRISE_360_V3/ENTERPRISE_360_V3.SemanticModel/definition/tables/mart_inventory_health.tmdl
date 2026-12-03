@@ -1,0 +1,110 @@
+table mart_inventory_health
+	lineageTag: 6a3159fd-8bc8-49ff-9e67-d27bb111d7aa
+
+	measure 'Units on Hand' = SUM ( mart_inventory_health[units_on_hand] )
+		formatString: #,0
+		lineageTag: edc565c0-544c-439e-b649-902e57fb6cb4
+
+	measure 'Out of Stock %' = DIVIDE ( SUM ( mart_inventory_health[out_of_stock_rows] ), SUM ( mart_inventory_health[product_months] ) )
+		formatString: 0.0%
+		lineageTag: 01761d23-81eb-4882-b805-b3f3ab8bd1b4
+
+	measure 'Months of Cover' = AVERAGE ( mart_inventory_health[months_of_cover] )
+		formatString: 0.00
+		lineageTag: 320deeb9-2e58-4de4-8d25-2a56bbee80a9
+
+	column year_month
+		dataType: string
+		lineageTag: 76c5d348-60dc-4eab-8378-824197fffb3f
+		summarizeBy: none
+		sourceColumn: year_month
+
+	column month
+		dataType: string
+		lineageTag: a6d44f89-6a0d-4dcc-8a92-c91395b8df39
+		summarizeBy: none
+		sourceColumn: month
+
+	column category_en
+		dataType: string
+		lineageTag: de48dc79-55ed-433f-ab28-e78013066fe0
+		summarizeBy: none
+		sourceColumn: category_en
+
+	column product_months
+		dataType: int64
+		lineageTag: d3982b4f-5710-4e94-afdd-1aa11eb0ceaa
+		summarizeBy: sum
+		sourceColumn: product_months
+
+	column units_on_hand
+		dataType: int64
+		lineageTag: 022058dd-5b8d-40c4-8fba-409362a0fb98
+		summarizeBy: sum
+		sourceColumn: units_on_hand
+
+	column out_of_stock_rows
+		dataType: int64
+		lineageTag: 7f1a0444-972b-4e74-bd21-f8df36c6bcd9
+		summarizeBy: sum
+		sourceColumn: out_of_stock_rows
+
+	column low_stock_rows
+		dataType: int64
+		lineageTag: 2a55f06b-8ab6-419f-9b5d-ea7b59b5f8c7
+		summarizeBy: sum
+		sourceColumn: low_stock_rows
+
+	column at_or_below_reorder
+		dataType: int64
+		lineageTag: fe6573b1-a9ed-43b9-938f-9bb46d8ac5b3
+		summarizeBy: sum
+		sourceColumn: at_or_below_reorder
+
+	column out_of_stock_pct
+		dataType: double
+		lineageTag: aaa09202-dc95-41a4-9d13-189f2d09b5cd
+		summarizeBy: sum
+		sourceColumn: out_of_stock_pct
+
+	column below_reorder_pct
+		dataType: double
+		lineageTag: 435a3e13-c3c8-41a2-b2f8-805cc8252b7d
+		summarizeBy: sum
+		sourceColumn: below_reorder_pct
+
+	column units_sold
+		dataType: int64
+		lineageTag: 1ab4b199-fd8d-4930-98ad-00269f2ac6f8
+		summarizeBy: sum
+		sourceColumn: units_sold
+
+	column revenue
+		dataType: double
+		lineageTag: c66c7c80-0fea-470c-ac96-e2677c0025d8
+		summarizeBy: sum
+		sourceColumn: revenue
+
+	column months_of_cover
+		dataType: double
+		lineageTag: 517ec5d8-c94a-497c-a313-e298446b5523
+		summarizeBy: sum
+		sourceColumn: months_of_cover
+
+	column includes_synthetic_figures
+		dataType: boolean
+		lineageTag: a3f05682-d3ce-4558-ba90-0f926f77528e
+		summarizeBy: none
+		sourceColumn: includes_synthetic_figures
+
+	partition mart_inventory_health = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "/mart_inventory_health.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"year_month", type text}, {"month", type text}, {"category_en", type text}, {"product_months", Int64.Type}, {"units_on_hand", Int64.Type}, {"out_of_stock_rows", Int64.Type}, {"low_stock_rows", Int64.Type}, {"at_or_below_reorder", Int64.Type}, {"out_of_stock_pct", type number}, {"below_reorder_pct", type number}, {"units_sold", Int64.Type}, {"revenue", type number}, {"months_of_cover", type number}, {"includes_synthetic_figures", type logical}})
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

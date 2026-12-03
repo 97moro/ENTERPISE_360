@@ -1,0 +1,86 @@
+table mart_seller_performance
+	lineageTag: 93a1f1e0-4f80-46d7-939c-d37cfce58962
+
+	column seller_key
+		dataType: string
+		lineageTag: 386c9a9b-40c1-4271-a398-038da9cd52a6
+		summarizeBy: none
+		sourceColumn: seller_key
+
+	column revenue
+		dataType: double
+		lineageTag: 8d473193-a709-4801-9abd-a1a51f72718b
+		summarizeBy: sum
+		sourceColumn: revenue
+
+	column orders
+		dataType: int64
+		lineageTag: 780ebe9b-06d2-4b20-b760-692aadbad45c
+		summarizeBy: sum
+		sourceColumn: orders
+
+	column items
+		dataType: int64
+		lineageTag: 49e0705b-443f-41c6-9ef6-aeeb1db1963c
+		summarizeBy: sum
+		sourceColumn: items
+
+	column categories
+		dataType: int64
+		lineageTag: 14f87041-5884-458a-b599-91e8395de8bb
+		summarizeBy: sum
+		sourceColumn: categories
+
+	column avg_item_price
+		dataType: double
+		lineageTag: 615bce02-256d-4eb4-bde7-4263610e7f5d
+		summarizeBy: sum
+		sourceColumn: avg_item_price
+
+	column late_rate_pct
+		dataType: double
+		lineageTag: f2e586bf-383d-4aa1-8d9b-d0d71cb4e71d
+		summarizeBy: sum
+		sourceColumn: late_rate_pct
+
+	column avg_review_score
+		dataType: double
+		lineageTag: 39394096-23b5-4f5d-9bc9-caf9ccd15179
+		summarizeBy: sum
+		sourceColumn: avg_review_score
+
+	column revenue_rank
+		dataType: int64
+		lineageTag: b0ea2405-4c58-4b00-8f1c-06e5913363b6
+		summarizeBy: sum
+		sourceColumn: revenue_rank
+
+	column seller_count
+		dataType: int64
+		lineageTag: d200e3f3-b38e-474c-a4a6-182b1ff90c8f
+		summarizeBy: sum
+		sourceColumn: seller_count
+
+	column seller_rank_pct
+		dataType: double
+		lineageTag: c9b0b5dc-1db7-4436-bc25-d16d3d0e1aed
+		summarizeBy: sum
+		sourceColumn: seller_rank_pct
+
+	column cumulative_revenue_pct
+		dataType: double
+		lineageTag: 83f559c2-5931-498b-ad51-f72a4db76548
+		summarizeBy: sum
+		sourceColumn: cumulative_revenue_pct
+
+	partition mart_seller_performance = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "/mart_seller_performance.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"seller_key", type text}, {"revenue", type number}, {"orders", Int64.Type}, {"items", Int64.Type}, {"categories", Int64.Type}, {"avg_item_price", type number}, {"late_rate_pct", type number}, {"avg_review_score", type number}, {"revenue_rank", Int64.Type}, {"seller_count", Int64.Type}, {"seller_rank_pct", type number}, {"cumulative_revenue_pct", type number}})
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

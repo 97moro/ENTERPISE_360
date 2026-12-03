@@ -1,0 +1,68 @@
+table mart_monthly_revenue
+	lineageTag: fd71fe22-c535-42bd-af7f-f2a91f752932
+
+	column year_month
+		dataType: string
+		lineageTag: 2d7a78fb-3d50-49ce-9e64-25662101e874
+		summarizeBy: none
+		sourceColumn: year_month
+
+	column month_start
+		dataType: string
+		lineageTag: 106349f1-578e-4e5d-875a-7f5e15bc54ed
+		summarizeBy: none
+		sourceColumn: month_start
+
+	column revenue
+		dataType: double
+		lineageTag: f337ccdf-2577-41eb-87a7-64113e2d49fa
+		summarizeBy: sum
+		sourceColumn: revenue
+
+	column gmv
+		dataType: double
+		lineageTag: be67dfd5-eb61-4b8a-93e5-41266969fca3
+		summarizeBy: sum
+		sourceColumn: gmv
+
+	column orders
+		dataType: int64
+		lineageTag: d5ad508d-4a5b-4c1d-92ef-ea8419c08c85
+		summarizeBy: sum
+		sourceColumn: orders
+
+	column customers
+		dataType: int64
+		lineageTag: d5d877bd-e9b3-4182-9924-d770c770d296
+		summarizeBy: sum
+		sourceColumn: customers
+
+	column avg_order_value
+		dataType: double
+		lineageTag: 94037bce-1f78-4db1-8e9b-f4b0a4057015
+		summarizeBy: sum
+		sourceColumn: avg_order_value
+
+	column mom_growth_pct
+		dataType: double
+		lineageTag: 6e473552-131a-4fa6-ad03-7f997c534284
+		summarizeBy: sum
+		sourceColumn: mom_growth_pct
+
+	column yoy_growth_pct
+		dataType: double
+		lineageTag: ce47ef21-6188-4fee-b44b-b2da09cd4b7b
+		summarizeBy: sum
+		sourceColumn: yoy_growth_pct
+
+	partition mart_monthly_revenue = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "/mart_monthly_revenue.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"year_month", type text}, {"month_start", type text}, {"revenue", type number}, {"gmv", type number}, {"orders", Int64.Type}, {"customers", Int64.Type}, {"avg_order_value", type number}, {"mom_growth_pct", type number}, {"yoy_growth_pct", type number}})
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

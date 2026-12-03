@@ -1,0 +1,142 @@
+table mart_financial_pnl
+	lineageTag: 13a7618e-345e-4a0d-941a-0fc0006da66c
+
+	measure 'Revenue (P&L)' = SUM ( mart_financial_pnl[revenue] )
+		formatString: #,0.00
+		lineageTag: 14453676-0fc2-424a-af5d-530c48ed6a67
+
+	measure 'Gross Profit' = SUM ( mart_financial_pnl[gross_profit] )
+		formatString: #,0.00
+		lineageTag: c6af1907-9fa8-4589-9f2b-31367c65def2
+
+	measure 'Gross Margin %' = DIVIDE ( [Gross Profit], [Revenue (P&L)] )
+		formatString: 0.0%
+		lineageTag: 7040581a-370a-4088-b546-ff13c02240a5
+
+	measure 'Operating Profit' = SUM ( mart_financial_pnl[operating_profit] )
+		formatString: #,0.00
+		lineageTag: ad5a1c3c-433c-4eb3-92b2-670867de5c90
+
+	measure 'Operating Margin %' = DIVIDE ( [Operating Profit], [Revenue (P&L)] )
+		formatString: 0.0%
+		lineageTag: d5fba627-1eeb-4172-8b6a-45a57e0427e9
+
+	column year_month
+		dataType: string
+		lineageTag: 7636f1af-684f-411b-b5d8-e51c5fffe4f0
+		summarizeBy: none
+		sourceColumn: year_month
+
+	column month
+		dataType: string
+		lineageTag: cdb93c74-5bc8-4d8f-9ea4-21d83aa60248
+		summarizeBy: none
+		sourceColumn: month
+
+	column revenue
+		dataType: double
+		lineageTag: 8b8ebdc0-2ebe-4933-9b1e-fdb0b2a6d956
+		summarizeBy: sum
+		sourceColumn: revenue
+
+	column cogs
+		dataType: double
+		lineageTag: 1535a50d-7c46-4d47-ad10-40df0b28d9e3
+		summarizeBy: sum
+		sourceColumn: cogs
+
+	column gross_profit
+		dataType: double
+		lineageTag: 1fb3de6d-f2f2-4796-bf7d-ff23e4495b86
+		summarizeBy: sum
+		sourceColumn: gross_profit
+
+	column gross_margin_pct
+		dataType: double
+		lineageTag: 231011e3-5ec7-4d23-89d0-bd782a8fcd47
+		summarizeBy: sum
+		sourceColumn: gross_margin_pct
+
+	column shipping_cost
+		dataType: double
+		lineageTag: e03f07f8-c538-4267-ad1c-e886821aa416
+		summarizeBy: sum
+		sourceColumn: shipping_cost
+
+	column marketplace_fee
+		dataType: double
+		lineageTag: 894f0a98-2699-4107-ae9d-83dc7275eff5
+		summarizeBy: sum
+		sourceColumn: marketplace_fee
+
+	column tax
+		dataType: double
+		lineageTag: 5671d453-8933-4bdc-8541-3d2ce8c68eeb
+		summarizeBy: sum
+		sourceColumn: tax
+
+	column refunds
+		dataType: double
+		lineageTag: 57b139f4-07fc-41c3-8c1d-393d1182b2bd
+		summarizeBy: sum
+		sourceColumn: refunds
+
+	column refund_rows
+		dataType: int64
+		lineageTag: efde888f-c030-4e47-8656-3010fd330694
+		summarizeBy: sum
+		sourceColumn: refund_rows
+
+	column refund_rows_without_amount
+		dataType: int64
+		lineageTag: 2bc1329a-60b7-4dab-a531-ef28b3d86bb7
+		summarizeBy: sum
+		sourceColumn: refund_rows_without_amount
+
+	column warehouse_opex_monthly_synthetic
+		dataType: double
+		lineageTag: 31ff5c34-f28b-4ed3-8c08-96f11e0a57c1
+		summarizeBy: sum
+		sourceColumn: warehouse_opex_monthly_synthetic
+
+	column operating_profit
+		dataType: double
+		lineageTag: 86fe4b0f-76e4-42e6-83b0-56de39da338b
+		summarizeBy: sum
+		sourceColumn: operating_profit
+
+	column operating_margin_pct
+		dataType: double
+		lineageTag: ad724203-7b1c-4281-8692-db8c38b9c7fd
+		summarizeBy: sum
+		sourceColumn: operating_margin_pct
+
+	column gross_profit_check
+		dataType: double
+		lineageTag: f8bc8351-eca8-40db-8c83-284c3f1e1827
+		summarizeBy: sum
+		sourceColumn: gross_profit_check
+
+	column includes_synthetic_figures
+		dataType: boolean
+		lineageTag: e6262711-83eb-40ff-bded-4d2ecd62aca5
+		summarizeBy: none
+		sourceColumn: includes_synthetic_figures
+
+	column synthetic_note
+		dataType: string
+		lineageTag: 37225c48-26e2-4b8e-a67c-4322b8162360
+		summarizeBy: none
+		sourceColumn: synthetic_note
+
+	partition mart_financial_pnl = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "/mart_financial_pnl.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"year_month", type text}, {"month", type text}, {"revenue", type number}, {"cogs", type number}, {"gross_profit", type number}, {"gross_margin_pct", type number}, {"shipping_cost", type number}, {"marketplace_fee", type number}, {"tax", type number}, {"refunds", type number}, {"refund_rows", Int64.Type}, {"refund_rows_without_amount", Int64.Type}, {"warehouse_opex_monthly_synthetic", type number}, {"operating_profit", type number}, {"operating_margin_pct", type number}, {"gross_profit_check", type number}, {"includes_synthetic_figures", type logical}, {"synthetic_note", type text}})
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

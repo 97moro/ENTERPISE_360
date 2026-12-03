@@ -1,0 +1,357 @@
+{
+  "model": "repeat propensity (hgb_geo_features)",
+  "target": "repeated_180d - second order within 180 days of the first",
+  "train_rows": 50739,
+  "test_rows": 7406,
+  "positive_rate_train_pct": 2.81,
+  "positive_rate_test_pct": 3.31,
+  "production_candidate": "hgb_geo_features",
+  "roc_auc": 0.5803,
+  "average_precision": 0.0455,
+  "brier": 0.0319,
+  "top10pct_precision_pct": 4.99,
+  "top10pct_recall_pct": 15.1,
+  "lift_at_top10pct": 1.51,
+  "baseline_logistic_roc_auc": 0.5865,
+  "candidates": {
+    "logistic_v1_features": {
+      "cv": {
+        "folds": [
+          {
+            "fold": 1,
+            "train_rows": 20295,
+            "valid_rows": 10148,
+            "valid_from": "2017-08-16",
+            "valid_to": "2017-10-28",
+            "positive_rate_pct": 3.01,
+            "roc_auc": 0.5792,
+            "average_precision": 0.0424
+          },
+          {
+            "fold": 2,
+            "train_rows": 30443,
+            "valid_rows": 10148,
+            "valid_from": "2017-10-28",
+            "valid_to": "2017-12-11",
+            "positive_rate_pct": 2.4,
+            "roc_auc": 0.5228,
+            "average_precision": 0.0352
+          },
+          {
+            "fold": 3,
+            "train_rows": 40591,
+            "valid_rows": 10148,
+            "valid_from": "2017-12-11",
+            "valid_to": "2018-01-31",
+            "positive_rate_pct": 2.47,
+            "roc_auc": 0.5632,
+            "average_precision": 0.0315
+          }
+        ],
+        "mean_roc_auc": 0.5551,
+        "sd_roc_auc": 0.0291,
+        "min_roc_auc": 0.5228,
+        "max_roc_auc": 0.5792,
+        "mean_average_precision": 0.0364
+      },
+      "holdout": {
+        "rows": 7406,
+        "positive_rate_pct": 3.31,
+        "roc_auc": 0.5865,
+        "average_precision": 0.048,
+        "brier": 0.2496,
+        "ks": 0.1548,
+        "alert_share_pct": 10.0,
+        "alert_threshold": 0.56,
+        "alert_precision_pct": 5.8,
+        "alert_recall_pct": 17.6,
+        "alert_lift": 1.75
+      }
+    },
+    "hgb_v1_features": {
+      "cv": {
+        "folds": [
+          {
+            "fold": 1,
+            "train_rows": 20295,
+            "valid_rows": 10148,
+            "valid_from": "2017-08-16",
+            "valid_to": "2017-10-28",
+            "positive_rate_pct": 3.01,
+            "roc_auc": 0.5857,
+            "average_precision": 0.0432
+          },
+          {
+            "fold": 2,
+            "train_rows": 30443,
+            "valid_rows": 10148,
+            "valid_from": "2017-10-28",
+            "valid_to": "2017-12-11",
+            "positive_rate_pct": 2.4,
+            "roc_auc": 0.5717,
+            "average_precision": 0.037
+          },
+          {
+            "fold": 3,
+            "train_rows": 40591,
+            "valid_rows": 10148,
+            "valid_from": "2017-12-11",
+            "valid_to": "2018-01-31",
+            "positive_rate_pct": 2.47,
+            "roc_auc": 0.5776,
+            "average_precision": 0.0322
+          }
+        ],
+        "mean_roc_auc": 0.5783,
+        "sd_roc_auc": 0.007,
+        "min_roc_auc": 0.5717,
+        "max_roc_auc": 0.5857,
+        "mean_average_precision": 0.0375
+      },
+      "holdout": {
+        "rows": 7406,
+        "positive_rate_pct": 3.31,
+        "roc_auc": 0.5777,
+        "average_precision": 0.0455,
+        "brier": 0.0319,
+        "ks": 0.1309,
+        "alert_share_pct": 10.0,
+        "alert_threshold": 0.0412,
+        "alert_precision_pct": 4.9,
+        "alert_recall_pct": 14.7,
+        "alert_lift": 1.47
+      }
+    },
+    "hgb_geo_features": {
+      "cv": {
+        "folds": [
+          {
+            "fold": 1,
+            "train_rows": 20295,
+            "valid_rows": 10148,
+            "valid_from": "2017-08-16",
+            "valid_to": "2017-10-28",
+            "positive_rate_pct": 3.01,
+            "roc_auc": 0.5901,
+            "average_precision": 0.0427
+          },
+          {
+            "fold": 2,
+            "train_rows": 30443,
+            "valid_rows": 10148,
+            "valid_from": "2017-10-28",
+            "valid_to": "2017-12-11",
+            "positive_rate_pct": 2.4,
+            "roc_auc": 0.5773,
+            "average_precision": 0.0373
+          },
+          {
+            "fold": 3,
+            "train_rows": 40591,
+            "valid_rows": 10148,
+            "valid_from": "2017-12-11",
+            "valid_to": "2018-01-31",
+            "positive_rate_pct": 2.47,
+            "roc_auc": 0.5795,
+            "average_precision": 0.0323
+          }
+        ],
+        "mean_roc_auc": 0.5823,
+        "sd_roc_auc": 0.0068,
+        "min_roc_auc": 0.5773,
+        "max_roc_auc": 0.5901,
+        "mean_average_precision": 0.0374
+      },
+      "holdout": {
+        "rows": 7406,
+        "positive_rate_pct": 3.31,
+        "roc_auc": 0.5803,
+        "average_precision": 0.0455,
+        "brier": 0.0319,
+        "ks": 0.1302,
+        "alert_share_pct": 10.0,
+        "alert_threshold": 0.0415,
+        "alert_precision_pct": 5.0,
+        "alert_recall_pct": 15.1,
+        "alert_lift": 1.51
+      }
+    }
+  },
+  "challenger_vs_reference": {
+    "challenger": "hgb_geo_features",
+    "reference": "hgb_v1_features",
+    "holdout_auc_difference": {
+      "mean_diff": 0.0024,
+      "ci_low": -0.0051,
+      "ci_high": 0.0102,
+      "share_a_better": 0.732,
+      "resamples": 1000
+    }
+  },
+  "decision": {
+    "ship": false,
+    "rule": "ship only with top-decile lift >= 2.0 and a significant holdout AUC gain",
+    "recommendation": "Do not use this model to decide who gets a retention offer on its own. Use the RFM segments for targeting and keep this score as a weak ranking signal inside an experiment."
+  },
+  "deciles": [
+    {
+      "decile": 1,
+      "rows": 741,
+      "positives": 37,
+      "mean_predicted": 0.04909850079122813,
+      "precision": 0.0499,
+      "lift": 1.51,
+      "recall": 0.151
+    },
+    {
+      "decile": 2,
+      "rows": 741,
+      "positives": 39,
+      "mean_predicted": 0.0388625189122609,
+      "precision": 0.0526,
+      "lift": 1.59,
+      "recall": 0.1592
+    },
+    {
+      "decile": 3,
+      "rows": 740,
+      "positives": 24,
+      "mean_predicted": 0.03341694640845816,
+      "precision": 0.0324,
+      "lift": 0.98,
+      "recall": 0.098
+    },
+    {
+      "decile": 4,
+      "rows": 741,
+      "positives": 24,
+      "mean_predicted": 0.029123167164738527,
+      "precision": 0.0324,
+      "lift": 0.98,
+      "recall": 0.098
+    },
+    {
+      "decile": 5,
+      "rows": 740,
+      "positives": 27,
+      "mean_predicted": 0.02610673138603147,
+      "precision": 0.0365,
+      "lift": 1.1,
+      "recall": 0.1102
+    },
+    {
+      "decile": 6,
+      "rows": 741,
+      "positives": 24,
+      "mean_predicted": 0.024804423806849933,
+      "precision": 0.0324,
+      "lift": 0.98,
+      "recall": 0.098
+    },
+    {
+      "decile": 7,
+      "rows": 740,
+      "positives": 16,
+      "mean_predicted": 0.023115009505658608,
+      "precision": 0.0216,
+      "lift": 0.65,
+      "recall": 0.0653
+    },
+    {
+      "decile": 8,
+      "rows": 741,
+      "positives": 19,
+      "mean_predicted": 0.0209714407016807,
+      "precision": 0.0256,
+      "lift": 0.77,
+      "recall": 0.0776
+    },
+    {
+      "decile": 9,
+      "rows": 740,
+      "positives": 18,
+      "mean_predicted": 0.01889190637913276,
+      "precision": 0.0243,
+      "lift": 0.73,
+      "recall": 0.0735
+    },
+    {
+      "decile": 10,
+      "rows": 741,
+      "positives": 17,
+      "mean_predicted": 0.01654230557381954,
+      "precision": 0.0229,
+      "lift": 0.69,
+      "recall": 0.0694
+    }
+  ],
+  "calibration": [
+    {
+      "bin": "(0.012299999999999998, 0.0178]",
+      "rows": 744,
+      "mean_predicted": 0.0165,
+      "observed_rate": 0.0228
+    },
+    {
+      "bin": "(0.0178, 0.02]",
+      "rows": 738,
+      "mean_predicted": 0.0189,
+      "observed_rate": 0.0244
+    },
+    {
+      "bin": "(0.02, 0.022]",
+      "rows": 745,
+      "mean_predicted": 0.021,
+      "observed_rate": 0.0255
+    },
+    {
+      "bin": "(0.022, 0.0243]",
+      "rows": 737,
+      "mean_predicted": 0.0231,
+      "observed_rate": 0.0217
+    },
+    {
+      "bin": "(0.0243, 0.0254]",
+      "rows": 739,
+      "mean_predicted": 0.0248,
+      "observed_rate": 0.0325
+    },
+    {
+      "bin": "(0.0254, 0.027]",
+      "rows": 742,
+      "mean_predicted": 0.0261,
+      "observed_rate": 0.0364
+    },
+    {
+      "bin": "(0.027, 0.0313]",
+      "rows": 739,
+      "mean_predicted": 0.0291,
+      "observed_rate": 0.0325
+    },
+    {
+      "bin": "(0.0313, 0.0362]",
+      "rows": 744,
+      "mean_predicted": 0.0334,
+      "observed_rate": 0.0336
+    },
+    {
+      "bin": "(0.0362, 0.0415]",
+      "rows": 737,
+      "mean_predicted": 0.0389,
+      "observed_rate": 0.0516
+    },
+    {
+      "bin": "(0.0415, 0.2]",
+      "rows": 741,
+      "mean_predicted": 0.0491,
+      "observed_rate": 0.0499
+    }
+  ],
+  "limitations": [
+    "Only 3.1% of customers repeat, so the positive class is tiny and precision stays low.",
+    "First-order attributes carry weak signal; the honest lift is around 1.5x, not 3x.",
+    "180 days is an arbitrary horizon chosen to keep a clean time-based holdout.",
+    "No marketing-contact data exists, so campaign uplift cannot be measured.",
+    "A true churn model needs a subscription or an active-account concept, which this marketplace does not have."
+  ]
+}

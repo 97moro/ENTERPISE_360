@@ -1,0 +1,62 @@
+table dim_carrier_sla
+	lineageTag: bdf21c31-3d40-4170-b93a-693477502dcd
+
+	column carrier_id
+		dataType: string
+		lineageTag: 305c9793-dc2e-4349-a78a-7bcd6fd3140d
+		summarizeBy: none
+		sourceColumn: carrier_id
+
+	column carrier_name
+		dataType: string
+		lineageTag: 0c24204a-373f-4a49-ad5d-704a0d031b6d
+		summarizeBy: none
+		sourceColumn: carrier_name
+
+	column service_level
+		dataType: string
+		lineageTag: a3bd0d16-0b6d-4426-95cb-aa958bdc0e19
+		summarizeBy: none
+		sourceColumn: service_level
+
+	column destination_state
+		dataType: string
+		lineageTag: 44631f8f-a57d-4612-988f-f89a7a7ebead
+		summarizeBy: none
+		sourceColumn: destination_state
+
+	column promised_days_min
+		dataType: int64
+		lineageTag: 1e57aa6d-3d4c-4e18-90b5-82b3d4a395d9
+		summarizeBy: sum
+		sourceColumn: promised_days_min
+
+	column promised_days_max
+		dataType: int64
+		lineageTag: 9909eb8b-da60-4c36-9680-11ef7a48ba1b
+		summarizeBy: sum
+		sourceColumn: promised_days_max
+
+	column cost_per_kg_brl
+		dataType: double
+		lineageTag: 13fa340b-4acf-4b9b-89aa-b8b6e85ec320
+		summarizeBy: sum
+		sourceColumn: cost_per_kg_brl
+
+	column on_time_target_pct
+		dataType: double
+		lineageTag: d7c5da33-9ba6-4aaa-862d-01945fd8a7bc
+		summarizeBy: sum
+		sourceColumn: on_time_target_pct
+
+	partition dim_carrier_sla = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "/dim_carrier_sla.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"carrier_id", type text}, {"carrier_name", type text}, {"service_level", type text}, {"destination_state", type text}, {"promised_days_min", Int64.Type}, {"promised_days_max", Int64.Type}, {"cost_per_kg_brl", type number}, {"on_time_target_pct", type number}})
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

@@ -1,0 +1,7 @@
+{
+  "candidate": "hgb_geo_features",
+  "roc_auc": 0.5803,
+  "average_precision": 0.0455,
+  "lift_at_top10pct": 1.51,
+  "ship": false
+}

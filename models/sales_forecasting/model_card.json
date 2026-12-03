@@ -1,0 +1,7 @@
+{
+  "best_model": "mean_4_weeks",
+  "best_mean_wape": 19.91,
+  "gbm_mean_wape": 27.09,
+  "last_value_mean_wape": 26.72,
+  "beats_baseline": true
+}

@@ -1,0 +1,70 @@
+table mart_data_quality
+	lineageTag: b4e29a5b-3471-4f15-ac81-c11f3eab415d
+
+	measure 'Quality Checks' = COUNTROWS ( mart_data_quality )
+		formatString: #,0
+		lineageTag: b2629469-e3e7-43ce-a06e-526e6c6b5e86
+
+	measure 'Checks Needing Review' = CALCULATE ( COUNTROWS ( mart_data_quality ), mart_data_quality[status] = "review" )
+		formatString: #,0
+		lineageTag: 4f2ce265-5cce-4e56-8c1a-9008acf1a453
+
+	column area
+		dataType: string
+		lineageTag: d1e84300-51c2-4203-ab21-8cabeda94f99
+		summarizeBy: none
+		sourceColumn: area
+
+	column check_name
+		dataType: string
+		lineageTag: 82c50921-e6cd-47ae-a4dd-e16858fef3b8
+		summarizeBy: none
+		sourceColumn: check_name
+
+	column metric_value
+		dataType: double
+		lineageTag: d7e2f121-4dd2-4cc2-adf6-0ba6622c8539
+		summarizeBy: sum
+		sourceColumn: metric_value
+
+	column expected_value
+		dataType: double
+		lineageTag: 78b423ab-359d-4c47-ae28-5e35dffe1b3e
+		summarizeBy: sum
+		sourceColumn: expected_value
+
+	column unit
+		dataType: string
+		lineageTag: 7a4a4b51-184b-41af-92c6-cc26db5b85db
+		summarizeBy: none
+		sourceColumn: unit
+
+	column difference
+		dataType: double
+		lineageTag: 6e52c8d1-df70-47f7-bb77-d68415395825
+		summarizeBy: sum
+		sourceColumn: difference
+
+	column status
+		dataType: string
+		lineageTag: fc316c03-a89d-4ad0-ad2e-e4c87c79e0e9
+		summarizeBy: none
+		sourceColumn: status
+
+	column severity
+		dataType: string
+		lineageTag: cb5dc254-a544-4c15-87cd-485e31d0fde6
+		summarizeBy: none
+		sourceColumn: severity
+
+	partition mart_data_quality = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "/mart_data_quality.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"area", type text}, {"check_name", type text}, {"metric_value", type number}, {"expected_value", type number}, {"unit", type text}, {"difference", type number}, {"status", type text}, {"severity", type text}})
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

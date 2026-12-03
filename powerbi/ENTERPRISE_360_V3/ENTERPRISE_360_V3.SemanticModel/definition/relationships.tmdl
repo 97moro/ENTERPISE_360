@@ -1,0 +1,35 @@
+relationship f93ccb01-36ed-44cc-bd14-4a1ebc24c304
+	fromColumn: fact_orders.customer_key
+	toColumn: dim_customer.customer_key
+
+relationship 1a7acaec-afd9-4019-9c5c-ba72afd9605f
+	fromColumn: fact_orders.date_key
+	toColumn: dim_date.date_key
+
+relationship 77bea441-82fe-400c-a6d0-4bcca03f3e99
+	fromColumn: fact_orders.customer_zip_prefix
+	toColumn: dim_geo.zip_prefix
+
+relationship a5834763-c328-442b-af56-0437ac9be492
+	fromColumn: fact_order_items.order_id
+	toColumn: fact_orders.order_id
+
+relationship 1408f4f5-6e3d-44c1-87ff-eb4ede2a3314
+	fromColumn: fact_order_items.product_key
+	toColumn: dim_product.product_key
+
+relationship 1437b797-9849-4b60-b81c-85e67025b31e
+	fromColumn: fact_order_items.seller_key
+	toColumn: dim_seller.seller_key
+
+relationship e0473fd5-e41a-4009-a6ca-945f90478949
+	fromColumn: fact_order_items.date_key
+	toColumn: dim_date.date_key
+
+relationship 35c55bb1-9f4d-4152-9b5d-b2b3ce099d5c
+	fromColumn: mart_cohort_retention.cohort
+	toColumn: dim_date.year_month
+
+relationship 469d697e-926c-4d43-bf9e-a045a65126ed
+	fromColumn: mart_carrier_performance.destination_state
+	toColumn: dim_geo.state

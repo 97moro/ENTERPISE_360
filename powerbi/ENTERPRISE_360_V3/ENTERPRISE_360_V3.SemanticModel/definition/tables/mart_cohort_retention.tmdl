@@ -1,0 +1,44 @@
+table mart_cohort_retention
+	lineageTag: ee4b39b9-7936-4f64-8f5a-166d58f3f1b9
+
+	column cohort
+		dataType: string
+		lineageTag: 65c701a0-644b-47c3-bf1f-1ff3b646d457
+		summarizeBy: none
+		sourceColumn: cohort
+
+	column cohort_size
+		dataType: int64
+		lineageTag: f97faa93-b76d-465d-952d-c378b3e143ac
+		summarizeBy: sum
+		sourceColumn: cohort_size
+
+	column month_offset
+		dataType: int64
+		lineageTag: 4cbd7af7-5ba1-4e4c-ae47-b5aaab1bead5
+		summarizeBy: sum
+		sourceColumn: month_offset
+
+	column active_customers
+		dataType: int64
+		lineageTag: d68d08f8-281c-43aa-9794-7f7572322763
+		summarizeBy: sum
+		sourceColumn: active_customers
+
+	column retention_pct
+		dataType: double
+		lineageTag: b160422d-05ef-41b0-a390-2755f82b6965
+		summarizeBy: sum
+		sourceColumn: retention_pct
+
+	partition mart_cohort_retention = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "/mart_cohort_retention.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"cohort", type text}, {"cohort_size", Int64.Type}, {"month_offset", Int64.Type}, {"active_customers", Int64.Type}, {"retention_pct", type number}})
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

@@ -1,0 +1,50 @@
+table mart_demand_series
+	lineageTag: b17231dc-c2ef-4f6c-b704-a0d2faa4e9ab
+
+	column week_start
+		dataType: string
+		lineageTag: 864c62cf-5a08-4246-a24f-8488f6ab7e05
+		summarizeBy: none
+		sourceColumn: week_start
+
+	column category_en
+		dataType: string
+		lineageTag: f79d2037-970a-450c-ab79-438ee96806d3
+		summarizeBy: none
+		sourceColumn: category_en
+
+	column units
+		dataType: int64
+		lineageTag: 0cb2bd14-184c-4a55-b0e1-74df7c44db5e
+		summarizeBy: sum
+		sourceColumn: units
+
+	column orders
+		dataType: int64
+		lineageTag: 6cb31232-b196-4c4b-8961-665329657e1f
+		summarizeBy: sum
+		sourceColumn: orders
+
+	column revenue
+		dataType: double
+		lineageTag: 1a49200f-b498-430a-8fe8-b03215e79a58
+		summarizeBy: sum
+		sourceColumn: revenue
+
+	column avg_price
+		dataType: double
+		lineageTag: 4d491d30-6c5a-4732-a2f3-5effb8876696
+		summarizeBy: sum
+		sourceColumn: avg_price
+
+	partition mart_demand_series = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "/mart_demand_series.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"week_start", type text}, {"category_en", type text}, {"units", Int64.Type}, {"orders", Int64.Type}, {"revenue", type number}, {"avg_price", type number}})
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

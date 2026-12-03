@@ -1,0 +1,74 @@
+table mart_category_performance
+	lineageTag: 16514484-c16e-49cd-8ea8-3283a6382a5e
+
+	column category_en
+		dataType: string
+		lineageTag: a45444d6-7e9a-4735-8b9e-24c581d591d6
+		summarizeBy: none
+		sourceColumn: category_en
+
+	column revenue
+		dataType: double
+		lineageTag: 0ea84a11-0ea1-4986-b69c-c1f043fe9342
+		summarizeBy: sum
+		sourceColumn: revenue
+
+	column orders
+		dataType: int64
+		lineageTag: 9f2a28c8-9c5e-40d0-90f4-8142a6c052a1
+		summarizeBy: sum
+		sourceColumn: orders
+
+	column items
+		dataType: int64
+		lineageTag: 07be6888-2697-4f5d-a039-acbd047b72e6
+		summarizeBy: sum
+		sourceColumn: items
+
+	column avg_item_price
+		dataType: double
+		lineageTag: 488f3c5c-0fcd-4b14-bcbb-40009565ae8c
+		summarizeBy: sum
+		sourceColumn: avg_item_price
+
+	column revenue_share_pct
+		dataType: double
+		lineageTag: 558b9448-1929-43f8-8705-74edbdc623aa
+		summarizeBy: sum
+		sourceColumn: revenue_share_pct
+
+	column cumulative_revenue_pct
+		dataType: double
+		lineageTag: 4a1b6f44-94e1-479f-9123-a42d6c94c437
+		summarizeBy: sum
+		sourceColumn: cumulative_revenue_pct
+
+	column late_rate_pct
+		dataType: double
+		lineageTag: 3fff46d0-0b9a-4863-9e51-e4aa33766275
+		summarizeBy: sum
+		sourceColumn: late_rate_pct
+
+	column avg_delivery_days
+		dataType: double
+		lineageTag: 3f751de6-12d1-4716-a71f-20e5e2df9dbc
+		summarizeBy: sum
+		sourceColumn: avg_delivery_days
+
+	column avg_review_score
+		dataType: double
+		lineageTag: 05350535-616f-4db9-86b5-acccdee25512
+		summarizeBy: sum
+		sourceColumn: avg_review_score
+
+	partition mart_category_performance = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "/mart_category_performance.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"category_en", type text}, {"revenue", type number}, {"orders", Int64.Type}, {"items", Int64.Type}, {"avg_item_price", type number}, {"revenue_share_pct", type number}, {"cumulative_revenue_pct", type number}, {"late_rate_pct", type number}, {"avg_delivery_days", type number}, {"avg_review_score", type number}})
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

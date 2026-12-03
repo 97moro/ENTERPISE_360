@@ -1,0 +1,156 @@
+{
+  "model": "KMeans on log-scaled recency/frequency/monetary",
+  "clusters": 2,
+  "silhouette_by_k": {
+    "2": 0.7055,
+    "3": 0.3709,
+    "4": 0.3653,
+    "5": 0.3367,
+    "6": 0.3367,
+    "7": 0.3507,
+    "8": 0.3605
+  },
+  "quality_by_k": {
+    "2": {
+      "silhouette": 0.7055,
+      "davies_bouldin": 0.4808,
+      "calinski_harabasz": 44736.0
+    },
+    "3": {
+      "silhouette": 0.3709,
+      "davies_bouldin": 0.8994,
+      "calinski_harabasz": 58024.3
+    },
+    "4": {
+      "silhouette": 0.3653,
+      "davies_bouldin": 0.7914,
+      "calinski_harabasz": 67331.4
+    },
+    "5": {
+      "silhouette": 0.3367,
+      "davies_bouldin": 0.8518,
+      "calinski_harabasz": 65693.5
+    },
+    "6": {
+      "silhouette": 0.3367,
+      "davies_bouldin": 0.8197,
+      "calinski_harabasz": 63210.4
+    },
+    "7": {
+      "silhouette": 0.3507,
+      "davies_bouldin": 0.7718,
+      "calinski_harabasz": 64464.8
+    },
+    "8": {
+      "silhouette": 0.3605,
+      "davies_bouldin": 0.7205,
+      "calinski_harabasz": 65533.5
+    }
+  },
+  "silhouette": 0.7055,
+  "stability_optimal_k": {
+    "k": 2,
+    "mean_ari": 1.0,
+    "min_ari": 1.0,
+    "rounds": 5
+  },
+  "stability_k5": {
+    "k": 5,
+    "mean_ari": 0.9908,
+    "min_ari": 0.9791,
+    "rounds": 5
+  },
+  "customers": 95774,
+  "segment_profiles": [
+    {
+      "cluster": 0,
+      "customers": 92799,
+      "avg_recency_days": 241.21,
+      "avg_orders": 1.0,
+      "avg_revenue": 137.58,
+      "revenue": 12767145.02,
+      "customer_share_pct": 96.89,
+      "revenue_share_pct": 94.28,
+      "segment": "Dormant low-value one-timers"
+    },
+    {
+      "cluster": 1,
+      "customers": 2975,
+      "avg_recency_days": 222.73,
+      "avg_orders": 2.12,
+      "avg_revenue": 260.36,
+      "revenue": 774567.76,
+      "customer_share_pct": 3.11,
+      "revenue_share_pct": 5.72,
+      "segment": "Lapsed repeat buyers"
+    }
+  ],
+  "forced_k5_profiles": [
+    {
+      "cluster_fine": 3,
+      "customers": 27124,
+      "avg_recency_days": 130.35,
+      "avg_orders": 1.0,
+      "avg_revenue": 226.13,
+      "revenue": 6133581.02,
+      "customer_share_pct": 28.32,
+      "revenue_share_pct": 45.29,
+      "segment": "High-value one-timers",
+      "segment_label": "High-value one-timers (28.3% of customers, 45.3% of revenue)"
+    },
+    {
+      "cluster_fine": 4,
+      "customers": 21866,
+      "avg_recency_days": 385.16,
+      "avg_orders": 1.0,
+      "avg_revenue": 216.68,
+      "revenue": 4737878.75,
+      "customer_share_pct": 22.83,
+      "revenue_share_pct": 34.99,
+      "segment": "Mid-value one-timers",
+      "segment_label": "Mid-value one-timers (22.8% of customers, 35.0% of revenue)"
+    },
+    {
+      "cluster_fine": 2,
+      "customers": 26042,
+      "avg_recency_days": 132.04,
+      "avg_orders": 1.0,
+      "avg_revenue": 45.26,
+      "revenue": 1178611.02,
+      "customer_share_pct": 27.19,
+      "revenue_share_pct": 8.7,
+      "segment": "Recent low-value one-timers",
+      "segment_label": "Recent low-value one-timers (27.2% of customers, 8.7% of revenue)"
+    },
+    {
+      "cluster_fine": 1,
+      "customers": 2975,
+      "avg_recency_days": 222.73,
+      "avg_orders": 2.12,
+      "avg_revenue": 260.36,
+      "revenue": 774567.76,
+      "customer_share_pct": 3.11,
+      "revenue_share_pct": 5.72,
+      "segment": "Lapsed repeat buyers",
+      "segment_label": "Lapsed repeat buyers (3.1% of customers, 5.7% of revenue)"
+    },
+    {
+      "cluster_fine": 0,
+      "customers": 17767,
+      "avg_recency_days": 393.3,
+      "avg_orders": 1.0,
+      "avg_revenue": 40.36,
+      "revenue": 717074.23,
+      "customer_share_pct": 18.55,
+      "revenue_share_pct": 5.3,
+      "segment": "Dormant low-value one-timers",
+      "segment_label": "Dormant low-value one-timers (18.6% of customers, 5.3% of revenue)"
+    }
+  ],
+  "note": "Silhouette picks k=2 because 97% of customers are one-time buyers. The k=5 cut is forced for marketing granularity and is reported next to it, not presented as the statistically best answer.",
+  "limitations": [
+    "97% of customers buy once, so frequency carries little signal.",
+    "Clusters describe the observed 20-month window, not lifetime behaviour.",
+    "KMeans assumes roughly spherical clusters; RFM data is skewed even after log scaling."
+  ]
+}

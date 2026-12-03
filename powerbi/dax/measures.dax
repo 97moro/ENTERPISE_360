@@ -1,0 +1,100 @@
+// ENTERPRISE 360 V2 - Power BI measure library
+// Save as a .dax file, or paste measure by measure into the model.
+// Table names match data/processed/powerbi/*.csv exactly.
+
+// ---------------------------------------------------------------------------
+// 1. Core revenue and volume (REAL data)
+// ---------------------------------------------------------------------------
+Product Revenue = SUM ( fact_order_items[price] )
+Freight Revenue = SUM ( fact_order_items[freight_value] )
+GMV             = [Product Revenue] + [Freight Revenue]
+Orders          = DISTINCTCOUNT ( fact_orders[order_id] )
+Customers       = DISTINCTCOUNT ( fact_orders[customer_key] )
+Items Sold      = COUNTROWS ( fact_order_items )
+AOV             = DIVIDE ( [Product Revenue], [Orders] )
+Items per Order = DIVIDE ( [Items Sold], [Orders] )
+Freight Share % = DIVIDE ( [Freight Revenue], [GMV] )
+
+// ---------------------------------------------------------------------------
+// 2. Delivery and satisfaction (REAL data)
+// ---------------------------------------------------------------------------
+Late Orders       = CALCULATE ( COUNTROWS ( fact_orders ), fact_orders[is_late] = TRUE )
+Delivered Orders  = CALCULATE ( COUNTROWS ( fact_orders ), NOT ISBLANK ( fact_orders[is_late] ) )
+Late Rate %       = DIVIDE ( [Late Orders], [Delivered Orders] )
+Avg Delivery Days = AVERAGE ( fact_orders[delivery_days] )
+Avg Days vs Promise = AVERAGE ( fact_orders[days_vs_estimate] )
+Promise Padding Days = - [Avg Days vs Promise]
+Avg Review        = AVERAGE ( fact_orders[review_score] )
+Review Response % = DIVIDE ( CALCULATE ( COUNTROWS ( fact_orders ), NOT ISBLANK ( fact_orders[review_score] ) ), [Orders] )
+Low Score Orders  = CALCULATE ( COUNTROWS ( fact_orders ), fact_orders[review_score] <= 2 )
+Low Score Rate %  = DIVIDE ( [Low Score Orders], [Orders] )
+
+// ---------------------------------------------------------------------------
+// 3. Customer behaviour (REAL data)
+// ---------------------------------------------------------------------------
+Orders per Customer = DIVIDE ( [Orders], [Customers] )
+Repeat Customers =
+VAR perCustomer =
+    ADDCOLUMNS ( VALUES ( fact_orders[customer_key] ), "@orders", CALCULATE ( [Orders] ) )
+RETURN
+    COUNTROWS ( FILTER ( perCustomer, [@orders] > 1 ) )
+Repeat Rate % = DIVIDE ( [Repeat Customers], [Customers] )
+Revenue per Customer = DIVIDE ( [Product Revenue], [Customers] )
+
+// ---------------------------------------------------------------------------
+// 4. Time intelligence (needs dim_date marked as the date table)
+// ---------------------------------------------------------------------------
+Revenue MoM % =
+VAR cur  = [Product Revenue]
+VAR prev = CALCULATE ( [Product Revenue], DATEADD ( dim_date[date_key], -1, MONTH ) )
+RETURN DIVIDE ( cur - prev, prev )
+
+Revenue YoY % =
+VAR cur  = [Product Revenue]
+VAR prev = CALCULATE ( [Product Revenue], SAMEPERIODLASTYEAR ( dim_date[date_key] ) )
+RETURN DIVIDE ( cur - prev, prev )
+
+Revenue 3M Moving Avg =
+CALCULATE ( [Product Revenue], DATESINPERIOD ( dim_date[date_key], MAX ( dim_date[date_key] ), -3, MONTH ) ) / 3
+
+Revenue YTD = TOTALYTD ( [Product Revenue], dim_date[date_key] )
+
+// ---------------------------------------------------------------------------
+// 5. Financial (SYNTHETIC costs - label every visual that uses these)
+// ---------------------------------------------------------------------------
+Revenue (Finance)      = SUM ( mart_financial_monthly[revenue] )
+COGS (synthetic)       = SUM ( mart_financial_monthly[cogs_synthetic] )
+Gross Profit (synthetic) = SUM ( mart_financial_monthly[gross_profit] )
+Gross Margin % (synthetic COGS) = DIVIDE ( [Gross Profit (synthetic)], [Revenue (Finance)] )
+Marketing Spend (synthetic) = SUM ( mart_financial_monthly[marketing_spend_synthetic] )
+Refunds (synthetic)    = SUM ( mart_financial_monthly[refunds_synthetic] )
+Contribution Margin (synthetic) = SUM ( mart_financial_monthly[contribution_margin] )
+Contribution Margin % (synthetic) = DIVIDE ( [Contribution Margin (synthetic)], [Revenue (Finance)] )
+ROAS (synthetic)       = DIVIDE ( [Revenue (Finance)], [Marketing Spend (synthetic)] )
+
+// ---------------------------------------------------------------------------
+// 6. Predictive (model output, out-of-time)
+// ---------------------------------------------------------------------------
+Scored Orders      = COUNTROWS ( fact_delivery_risk_scores )
+Risk Flagged Orders = CALCULATE ( COUNTROWS ( fact_delivery_risk_scores ), fact_delivery_risk_scores[flagged] = TRUE )
+Risk Precision %   = DIVIDE (
+    CALCULATE ( SUM ( fact_delivery_risk_scores[actual] ), fact_delivery_risk_scores[flagged] = TRUE ),
+    [Risk Flagged Orders]
+)
+Risk Recall %      = DIVIDE (
+    CALCULATE ( SUM ( fact_delivery_risk_scores[actual] ), fact_delivery_risk_scores[flagged] = TRUE ),
+    SUM ( fact_delivery_risk_scores[actual] )
+)
+Risk Lift          = DIVIDE ( [Risk Precision %], DIVIDE ( SUM ( fact_delivery_risk_scores[actual] ), [Scored Orders] ) )
+Forecast WAPE %    = DIVIDE (
+    SUMX ( fact_sales_forecast_holdout,
+           ABS ( fact_sales_forecast_holdout[actual] - fact_sales_forecast_holdout[mean_4_weeks] ) ),
+    SUM ( fact_sales_forecast_holdout[actual] )
+)
+
+// ---------------------------------------------------------------------------
+// 7. Display helpers
+// ---------------------------------------------------------------------------
+Revenue (R$ M) = DIVIDE ( [Product Revenue], 1000000 )
+KPI Trend Arrow = IF ( [Revenue MoM %] >= 0, "▲", "▼" )
+Late Rate Status = IF ( [Late Rate %] > 0.10, "Red", IF ( [Late Rate %] > 0.08, "Amber", "Green" ) )

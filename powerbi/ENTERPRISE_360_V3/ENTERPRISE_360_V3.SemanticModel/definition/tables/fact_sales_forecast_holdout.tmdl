@@ -1,0 +1,56 @@
+table fact_sales_forecast_holdout
+	lineageTag: fd67340f-9e17-4106-8e63-a2afe9631e75
+
+	column week_start
+		dataType: string
+		lineageTag: 4f97370c-980e-4980-852d-5a9d250a08d5
+		summarizeBy: none
+		sourceColumn: week_start
+
+	column actual
+		dataType: double
+		lineageTag: 07ca9eac-0c9d-4d03-825f-5c9059f393cc
+		summarizeBy: sum
+		sourceColumn: actual
+
+	column gbm_recursive
+		dataType: double
+		lineageTag: 3ff0a243-b027-4c67-b161-522214f92d81
+		summarizeBy: sum
+		sourceColumn: gbm_recursive
+
+	column holt_damped
+		dataType: double
+		lineageTag: 3c7e6647-6db3-45a1-acb6-4389304569bc
+		summarizeBy: sum
+		sourceColumn: holt_damped
+
+	column last_value
+		dataType: double
+		lineageTag: f6e5c9fb-f896-4e02-977b-be7ac0c08b94
+		summarizeBy: sum
+		sourceColumn: last_value
+
+	column mean_4_weeks
+		dataType: double
+		lineageTag: 50af4d12-9d01-4542-ad7b-a86c5a99320d
+		summarizeBy: sum
+		sourceColumn: mean_4_weeks
+
+	column seasonal_naive_52
+		dataType: double
+		lineageTag: be4ee071-973d-4c60-80a2-4a9c3381c967
+		summarizeBy: sum
+		sourceColumn: seasonal_naive_52
+
+	partition fact_sales_forecast_holdout = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "/fact_sales_forecast_holdout.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"week_start", type text}, {"actual", type number}, {"gbm_recursive", type number}, {"holt_damped", type number}, {"last_value", type number}, {"mean_4_weeks", type number}, {"seasonal_naive_52", type number}})
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

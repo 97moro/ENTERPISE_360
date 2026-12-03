@@ -1,0 +1,98 @@
+table mart_financial_monthly
+	lineageTag: dca7c476-1c5d-4137-bb9e-0b44f0e2cf16
+
+	column year_month
+		dataType: string
+		lineageTag: 6b837fe8-a11d-4829-9312-6c605bcc6dba
+		summarizeBy: none
+		sourceColumn: year_month
+
+	column month
+		dataType: string
+		lineageTag: 15aadeaf-d649-4985-b415-39d314b463b4
+		summarizeBy: none
+		sourceColumn: month
+
+	column orders
+		dataType: int64
+		lineageTag: a02e4a4e-a0c5-4c90-bf7e-e3ceb3ceb2cc
+		summarizeBy: sum
+		sourceColumn: orders
+
+	column revenue
+		dataType: double
+		lineageTag: 5a78a5cc-9173-4857-bcaf-a524d8eb266f
+		summarizeBy: sum
+		sourceColumn: revenue
+
+	column freight_revenue
+		dataType: double
+		lineageTag: 23115bd3-ad31-402f-bf3c-1e37e8ad218f
+		summarizeBy: sum
+		sourceColumn: freight_revenue
+
+	column cogs_synthetic
+		dataType: double
+		lineageTag: 1c952b9a-2a6d-4c85-87d9-c14be2f38e55
+		summarizeBy: sum
+		sourceColumn: cogs_synthetic
+
+	column gross_profit
+		dataType: double
+		lineageTag: 2eec6a0e-7544-4dc1-9f0d-8563e780da37
+		summarizeBy: sum
+		sourceColumn: gross_profit
+
+	column gross_margin_pct
+		dataType: double
+		lineageTag: a8f380ff-7f15-4655-adf3-c42c4e265475
+		summarizeBy: sum
+		sourceColumn: gross_margin_pct
+
+	column marketing_spend_synthetic
+		dataType: double
+		lineageTag: abd853dd-366c-4185-b99a-e3000a343049
+		summarizeBy: sum
+		sourceColumn: marketing_spend_synthetic
+
+	column refunds_synthetic
+		dataType: double
+		lineageTag: 710283aa-23ec-4ff4-a38a-facf7b25f1ef
+		summarizeBy: sum
+		sourceColumn: refunds_synthetic
+
+	column returns_count
+		dataType: int64
+		lineageTag: b1c371e4-ab40-4a29-84e4-3484258a5e9c
+		summarizeBy: sum
+		sourceColumn: returns_count
+
+	column contribution_margin
+		dataType: double
+		lineageTag: 5e4cf563-6258-4b1e-9157-009405daa37a
+		summarizeBy: sum
+		sourceColumn: contribution_margin
+
+	column contribution_margin_pct
+		dataType: double
+		lineageTag: 39e6873d-df15-4411-bf82-243228032cb9
+		summarizeBy: sum
+		sourceColumn: contribution_margin_pct
+
+	column includes_synthetic_figures
+		dataType: boolean
+		lineageTag: f35ca887-b003-4524-8e34-c80adb724fd8
+		summarizeBy: none
+		sourceColumn: includes_synthetic_figures
+
+	partition mart_financial_monthly = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "/mart_financial_monthly.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"year_month", type text}, {"month", type text}, {"orders", Int64.Type}, {"revenue", type number}, {"freight_revenue", type number}, {"cogs_synthetic", type number}, {"gross_profit", type number}, {"gross_margin_pct", type number}, {"marketing_spend_synthetic", type number}, {"refunds_synthetic", type number}, {"returns_count", Int64.Type}, {"contribution_margin", type number}, {"contribution_margin_pct", type number}, {"includes_synthetic_figures", type logical}})
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

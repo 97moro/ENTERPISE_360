@@ -1,0 +1,74 @@
+table dim_warehouse
+	lineageTag: 6b3e79a3-2f0d-4e09-8240-9a6f831abbef
+
+	column warehouse_id
+		dataType: string
+		lineageTag: ba98ec3b-34d1-43cf-8c2b-1d7ac2709500
+		summarizeBy: none
+		sourceColumn: warehouse_id
+
+	column warehouse_name
+		dataType: string
+		lineageTag: 0dfd2a9b-2a0f-47e5-8cfb-4723528236d7
+		summarizeBy: none
+		sourceColumn: warehouse_name
+
+	column city
+		dataType: string
+		lineageTag: f674c257-af5c-4e23-996e-4816e98919ca
+		summarizeBy: none
+		sourceColumn: city
+
+	column state
+		dataType: string
+		lineageTag: 096be906-bda8-4445-a436-5accf76eda67
+		summarizeBy: none
+		sourceColumn: state
+
+	column zip_code_prefix
+		dataType: int64
+		lineageTag: c22a328a-d50b-49e5-b15e-7d511b7610a9
+		summarizeBy: sum
+		sourceColumn: zip_code_prefix
+
+	column latitude
+		dataType: double
+		lineageTag: e2daa9f9-6d67-4f55-bd0f-cb99cead6256
+		summarizeBy: sum
+		sourceColumn: latitude
+
+	column longitude
+		dataType: double
+		lineageTag: 71d2704f-004f-441d-aa10-42324b2174b8
+		summarizeBy: sum
+		sourceColumn: longitude
+
+	column capacity_units
+		dataType: int64
+		lineageTag: dfdb8346-1ea1-4dcc-a2cd-c25f8136b345
+		summarizeBy: sum
+		sourceColumn: capacity_units
+
+	column operating_cost_monthly_brl
+		dataType: double
+		lineageTag: a0d3528e-e774-4dff-89f3-b90c684c9d50
+		summarizeBy: sum
+		sourceColumn: operating_cost_monthly_brl
+
+	column opened_date
+		dataType: string
+		lineageTag: db644b3b-e3a9-421b-87c9-9f54c3ddec89
+		summarizeBy: none
+		sourceColumn: opened_date
+
+	partition dim_warehouse = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "/dim_warehouse.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"warehouse_id", type text}, {"warehouse_name", type text}, {"city", type text}, {"state", type text}, {"zip_code_prefix", Int64.Type}, {"latitude", type number}, {"longitude", type number}, {"capacity_units", Int64.Type}, {"operating_cost_monthly_brl", type number}, {"opened_date", type text}})
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

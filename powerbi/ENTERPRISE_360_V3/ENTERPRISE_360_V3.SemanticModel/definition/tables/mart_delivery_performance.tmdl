@@ -1,0 +1,62 @@
+table mart_delivery_performance
+	lineageTag: c3a22db1-f144-44e2-bd68-b34e35847efd
+
+	column year_month
+		dataType: string
+		lineageTag: e3757bd1-5e7d-42e8-8eda-220b32e57be5
+		summarizeBy: none
+		sourceColumn: year_month
+
+	column delivered_orders
+		dataType: int64
+		lineageTag: deaaa090-8293-49d9-8e0e-c7eeb6151d72
+		summarizeBy: sum
+		sourceColumn: delivered_orders
+
+	column on_time_pct
+		dataType: double
+		lineageTag: fa091d13-d8a0-4cc8-b76a-f560c922aa15
+		summarizeBy: sum
+		sourceColumn: on_time_pct
+
+	column late_pct
+		dataType: double
+		lineageTag: 292a4b15-a385-4d0a-9fcc-b7fb6278791d
+		summarizeBy: sum
+		sourceColumn: late_pct
+
+	column avg_delivery_days
+		dataType: double
+		lineageTag: 85212747-b0cb-4397-869e-3c3f8c7336af
+		summarizeBy: sum
+		sourceColumn: avg_delivery_days
+
+	column median_delivery_days
+		dataType: double
+		lineageTag: 5faf7cc6-0124-43bc-b64d-761f1934d7c3
+		summarizeBy: sum
+		sourceColumn: median_delivery_days
+
+	column avg_days_vs_estimate
+		dataType: double
+		lineageTag: aa455cc5-0dba-4ba3-893b-59d186d1e143
+		summarizeBy: sum
+		sourceColumn: avg_days_vs_estimate
+
+	column avg_review_score
+		dataType: double
+		lineageTag: dc4b3e1c-8e09-4f18-b2a2-62eae9696a18
+		summarizeBy: sum
+		sourceColumn: avg_review_score
+
+	partition mart_delivery_performance = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "/mart_delivery_performance.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"year_month", type text}, {"delivered_orders", Int64.Type}, {"on_time_pct", type number}, {"late_pct", type number}, {"avg_delivery_days", type number}, {"median_delivery_days", type number}, {"avg_days_vs_estimate", type number}, {"avg_review_score", type number}})
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

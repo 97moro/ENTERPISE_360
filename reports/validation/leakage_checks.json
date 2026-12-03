@@ -1,0 +1,67 @@
+{
+  "generated_at": "2026-12-02T17:27:33",
+  "checks": [
+    {
+      "check": "split:delivery_risk",
+      "status": "PASS",
+      "detail": "train ends 2018-04-30 23:47:26 / test starts 2018-05-01 00:02:11"
+    },
+    {
+      "check": "split:churn_prediction",
+      "status": "SKIP",
+      "detail": "no period metadata"
+    },
+    {
+      "check": "split:clv_estimation",
+      "status": "SKIP",
+      "detail": "no period metadata"
+    },
+    {
+      "check": "columns:delivery_risk",
+      "status": "PASS",
+      "detail": "35 columns in marts.mart_delivery_features_v2"
+    },
+    {
+      "check": "columns:churn_prediction",
+      "status": "PASS",
+      "detail": "19 columns in marts.mart_churn_features_v2"
+    },
+    {
+      "check": "columns:clv_estimation",
+      "status": "PASS",
+      "detail": "19 columns in marts.mart_churn_features_v2"
+    },
+    {
+      "check": "features:delivery_risk",
+      "status": "PASS",
+      "detail": "no outcome column in a feature list"
+    },
+    {
+      "check": "features:churn_prediction",
+      "status": "PASS",
+      "detail": "no outcome column in a feature list"
+    },
+    {
+      "check": "features:clv_estimation",
+      "status": "PASS",
+      "detail": "no outcome column in a feature list"
+    },
+    {
+      "check": "causal_history",
+      "status": "PASS",
+      "detail": "25 sampled orders recomputed; 0 mismatches",
+      "mismatches": []
+    },
+    {
+      "check": "first_order_only",
+      "status": "PASS",
+      "detail": "0 customers whose feature row is not their first order"
+    },
+    {
+      "check": "split_disjoint",
+      "status": "PASS",
+      "detail": "0 orders on both sides of the delivery split"
+    }
+  ],
+  "failures": []
+}

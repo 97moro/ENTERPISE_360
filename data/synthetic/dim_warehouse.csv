@@ -1,0 +1,7 @@
+warehouse_id,warehouse_name,city,state,zip_code_prefix,latitude,longitude,capacity_units,operating_cost_monthly_brl,opened_date
+WH-N,Atlas North Hub,ji parana,RO,76900,-10.87886,-61.958415,150000,75000.0,2016-01-01
+WH-NE,Atlas Northeast Hub,fortaleza,CE,60025,-3.762399,-38.548737,250000,100000.0,2016-01-01
+WH-MW,Atlas Midwest Hub,brasilia,DF,73020,-15.812699,-47.917083,200000,90000.0,2016-01-01
+WH-SE1,Atlas Southeast Hub 1,sao paulo,SP,1026,-23.558637,-46.644483,500000,180000.0,2016-01-01
+WH-SE2,Atlas Southeast Hub 2,rio de janeiro,RJ,22790,-22.900664,-43.328373,300000,140000.0,2016-01-01
+WH-S,Atlas South Hub,curitiba,PR,81070,-25.44898,-49.276444,300000,120000.0,2016-01-01

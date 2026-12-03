@@ -1,0 +1,38 @@
+table dim_seller
+	lineageTag: 6d5d7112-0007-4b5f-b794-2bf844727b06
+
+	column seller_key
+		dataType: string
+		lineageTag: 39c6a3d8-5124-4d9d-a2c5-d5bde49c8a49
+		summarizeBy: none
+		sourceColumn: seller_key
+
+	column zip_prefix
+		dataType: int64
+		lineageTag: 6ebaccfd-d95f-4503-a221-47f478f0b3aa
+		summarizeBy: sum
+		sourceColumn: zip_prefix
+
+	column city
+		dataType: string
+		lineageTag: e3fffde5-5e44-4e5f-88c5-f3ee991a45f3
+		summarizeBy: none
+		sourceColumn: city
+
+	column state
+		dataType: string
+		lineageTag: fe395754-f8ec-4f32-8e17-27d8ba0824bf
+		summarizeBy: none
+		sourceColumn: state
+
+	partition dim_seller = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "/dim_seller.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"seller_key", type text}, {"zip_prefix", Int64.Type}, {"city", type text}, {"state", type text}})
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

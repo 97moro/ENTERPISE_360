@@ -1,0 +1,92 @@
+table fact_order_items
+	lineageTag: 4309b713-77eb-48d1-9b0d-d29286457870
+
+	column order_id
+		dataType: string
+		lineageTag: 1d0dc8a6-5975-4423-90b5-8a4fff2171bd
+		summarizeBy: none
+		sourceColumn: order_id
+
+	column order_item_id
+		dataType: int64
+		lineageTag: 651452eb-096a-4b85-a1b1-fa298da1038b
+		summarizeBy: sum
+		sourceColumn: order_item_id
+
+	column product_key
+		dataType: string
+		lineageTag: 8b31b062-db13-46e9-8cf7-f23b5c682181
+		summarizeBy: none
+		sourceColumn: product_key
+
+	column seller_key
+		dataType: string
+		lineageTag: 639efba3-93bc-4824-a62c-1c4ad0657f25
+		summarizeBy: none
+		sourceColumn: seller_key
+
+	column customer_key
+		dataType: string
+		lineageTag: f1573fe2-ccc2-4c79-9caa-fe40b699a148
+		summarizeBy: none
+		sourceColumn: customer_key
+
+	column date_key
+		dataType: string
+		lineageTag: 0c49dbfc-c1c6-44a9-b529-b6a359b8842d
+		summarizeBy: none
+		sourceColumn: date_key
+
+	column price
+		dataType: double
+		lineageTag: 113f8964-5008-4a32-9bbb-6ad3f070504e
+		summarizeBy: sum
+		sourceColumn: price
+
+	column freight_value
+		dataType: double
+		lineageTag: 76f31c02-d655-4fe7-92cc-e62a84004ead
+		summarizeBy: sum
+		sourceColumn: freight_value
+
+	column line_total
+		dataType: double
+		lineageTag: d50e705f-6d92-431e-b51e-c34f262a3e8c
+		summarizeBy: sum
+		sourceColumn: line_total
+
+	column category_en
+		dataType: string
+		lineageTag: 16f5377f-632b-4278-8fb5-aefbf1b79ca5
+		summarizeBy: none
+		sourceColumn: category_en
+
+	column is_late
+		dataType: string
+		lineageTag: d589c251-160c-4095-8dd1-af9e4920d654
+		summarizeBy: none
+		sourceColumn: is_late
+
+	column delivery_days
+		dataType: double
+		lineageTag: fc8211b0-f93d-466b-8e80-d0b9aedf8554
+		summarizeBy: sum
+		sourceColumn: delivery_days
+
+	column review_score
+		dataType: double
+		lineageTag: 27fd2f7c-3941-4cf3-8f6c-e597c3aab131
+		summarizeBy: sum
+		sourceColumn: review_score
+
+	partition fact_order_items = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "/fact_order_items.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"order_id", type text}, {"order_item_id", Int64.Type}, {"product_key", type text}, {"seller_key", type text}, {"customer_key", type text}, {"date_key", type text}, {"price", type number}, {"freight_value", type number}, {"line_total", type number}, {"category_en", type text}, {"is_late", type text}, {"delivery_days", type number}, {"review_score", type number}})
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

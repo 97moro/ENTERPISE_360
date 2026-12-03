@@ -1,0 +1,68 @@
+table mart_customer_rfm
+	lineageTag: 901d6cc9-ff57-4168-b8f6-28cbf6027f22
+
+	column customer_key
+		dataType: string
+		lineageTag: c637d6e4-e767-421e-9c79-b58b1a65362d
+		summarizeBy: none
+		sourceColumn: customer_key
+
+	column last_purchase
+		dataType: string
+		lineageTag: a6e1fc9e-822c-4d3e-ae4b-cfb200a356c9
+		summarizeBy: none
+		sourceColumn: last_purchase
+
+	column recency_days
+		dataType: int64
+		lineageTag: ab6ad06c-e2ca-4a5b-894b-c2915168463b
+		summarizeBy: sum
+		sourceColumn: recency_days
+
+	column frequency
+		dataType: int64
+		lineageTag: 3c7124e9-ccaa-4cb4-8ff2-85c20eabc97a
+		summarizeBy: sum
+		sourceColumn: frequency
+
+	column monetary
+		dataType: double
+		lineageTag: b74381a0-3072-4610-8481-2c32ee703673
+		summarizeBy: sum
+		sourceColumn: monetary
+
+	column avg_order_value
+		dataType: double
+		lineageTag: 7eef37ac-a22d-4b89-8d0c-58f621d552da
+		summarizeBy: sum
+		sourceColumn: avg_order_value
+
+	column r_score
+		dataType: int64
+		lineageTag: 51be762a-b755-468d-8dca-7a379a845265
+		summarizeBy: sum
+		sourceColumn: r_score
+
+	column f_score
+		dataType: int64
+		lineageTag: d645c66e-8fb3-4a76-96a6-4a01e7bf82ca
+		summarizeBy: sum
+		sourceColumn: f_score
+
+	column segment
+		dataType: string
+		lineageTag: 23bfe482-a84a-4931-9147-6aaf3f29d7e8
+		summarizeBy: none
+		sourceColumn: segment
+
+	partition mart_customer_rfm = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "/mart_customer_rfm.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"customer_key", type text}, {"last_purchase", type text}, {"recency_days", Int64.Type}, {"frequency", Int64.Type}, {"monetary", type number}, {"avg_order_value", type number}, {"r_score", Int64.Type}, {"f_score", Int64.Type}, {"segment", type text}})
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

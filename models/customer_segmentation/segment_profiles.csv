@@ -1,0 +1,3 @@
+cluster,customers,avg_recency_days,avg_orders,avg_revenue,revenue,customer_share_pct,revenue_share_pct,segment
+0,92799,241.20998071099905,1.0,137.578476276684,12767145.02,96.89,94.28,Dormant low-value one-timers
+1,2975,222.7344537815126,2.1152941176470588,260.35891092436975,774567.76,3.11,5.72,Lapsed repeat buyers

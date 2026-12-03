@@ -1,0 +1,38 @@
+table mart_metric_bridge
+	lineageTag: 18d060c2-c1bc-4281-8379-91887072faad
+
+	column metric
+		dataType: string
+		lineageTag: d9864f44-297f-47cc-8e7c-12c2d3935445
+		summarizeBy: none
+		sourceColumn: metric
+
+	column definition
+		dataType: string
+		lineageTag: 3a0cff29-b9f5-402b-8561-60de31eb23a2
+		summarizeBy: none
+		sourceColumn: definition
+
+	column window
+		dataType: string
+		lineageTag: f5710124-571f-49b9-b120-89b5d2293df3
+		summarizeBy: none
+		sourceColumn: window
+
+	column value
+		dataType: double
+		lineageTag: 8288bd52-e57a-44a6-b5ec-48b3e1faad28
+		summarizeBy: sum
+		sourceColumn: value
+
+	partition mart_metric_bridge = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "/mart_metric_bridge.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"metric", type text}, {"definition", type text}, {"window", type text}, {"value", type number}})
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

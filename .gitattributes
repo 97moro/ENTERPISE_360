@@ -1,0 +1,7 @@
+* text=auto eol=lf
+*.csv text eol=lf
+*.csv.gz binary
+*.ipynb text eol=lf
+*.joblib binary
+*.png binary
+*.pptx binary

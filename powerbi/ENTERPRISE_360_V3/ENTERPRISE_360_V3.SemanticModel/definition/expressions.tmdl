@@ -1,0 +1,2 @@
+expression DataFolder = "/tmp/v3/ENTERPRISE_360/data/processed/powerbi" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	annotation PBI_ResultType = Text

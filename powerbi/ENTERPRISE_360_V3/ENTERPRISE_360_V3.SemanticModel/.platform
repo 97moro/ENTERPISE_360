@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "ENTERPRISE_360_V3"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "8b6432e7-473c-46bf-82fb-a335e557e098"
+  }
+}

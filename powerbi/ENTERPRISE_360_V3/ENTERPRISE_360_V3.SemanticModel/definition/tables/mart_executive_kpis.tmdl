@@ -1,0 +1,92 @@
+table mart_executive_kpis
+	lineageTag: 60dc82ca-fa8b-4449-ba60-a67daa8765a3
+
+	column product_revenue
+		dataType: double
+		lineageTag: 941eb5a9-bcb5-4698-91ae-56d7ab0a3b47
+		summarizeBy: sum
+		sourceColumn: product_revenue
+
+	column gmv
+		dataType: double
+		lineageTag: d0e20fad-b010-4e12-bc3d-f9c549f2a6db
+		summarizeBy: sum
+		sourceColumn: gmv
+
+	column orders
+		dataType: int64
+		lineageTag: 4375622d-59f3-4c3e-99a1-e176e3d0d982
+		summarizeBy: sum
+		sourceColumn: orders
+
+	column customers
+		dataType: int64
+		lineageTag: c685557c-c907-4caa-9989-399eabd8eba9
+		summarizeBy: sum
+		sourceColumn: customers
+
+	column avg_order_value
+		dataType: double
+		lineageTag: 195f1b13-d787-4ca0-9880-93516c535674
+		summarizeBy: sum
+		sourceColumn: avg_order_value
+
+	column items_sold
+		dataType: double
+		lineageTag: a7a58a9c-0dde-4f95-a44a-b282a13b1655
+		summarizeBy: sum
+		sourceColumn: items_sold
+
+	column repeat_customers
+		dataType: int64
+		lineageTag: d838d144-8aff-454b-9928-1512258ad291
+		summarizeBy: sum
+		sourceColumn: repeat_customers
+
+	column repeat_customer_rate_pct
+		dataType: double
+		lineageTag: 2abd0b94-d87d-414e-b71b-dc304be26fd4
+		summarizeBy: sum
+		sourceColumn: repeat_customer_rate_pct
+
+	column late_delivery_rate_pct
+		dataType: double
+		lineageTag: 8c522fcd-7d51-41bc-9539-982b1c88d03e
+		summarizeBy: sum
+		sourceColumn: late_delivery_rate_pct
+
+	column avg_delivery_days
+		dataType: double
+		lineageTag: 47136209-b1ea-4506-be24-9ebf48b0f3c7
+		summarizeBy: sum
+		sourceColumn: avg_delivery_days
+
+	column avg_review_score
+		dataType: double
+		lineageTag: dcab8b8b-79b8-4906-8ad7-bfefbcd5e546
+		summarizeBy: sum
+		sourceColumn: avg_review_score
+
+	column reviewed_orders
+		dataType: int64
+		lineageTag: acec9ab0-800d-416f-85ee-8ca5b968cad1
+		summarizeBy: sum
+		sourceColumn: reviewed_orders
+
+	column freight_share_pct
+		dataType: double
+		lineageTag: cac302ef-90c0-455b-88e2-744078fe73c4
+		summarizeBy: sum
+		sourceColumn: freight_share_pct
+
+	partition mart_executive_kpis = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "/mart_executive_kpis.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"product_revenue", type number}, {"gmv", type number}, {"orders", Int64.Type}, {"customers", Int64.Type}, {"avg_order_value", type number}, {"items_sold", type number}, {"repeat_customers", Int64.Type}, {"repeat_customer_rate_pct", type number}, {"late_delivery_rate_pct", type number}, {"avg_delivery_days", type number}, {"avg_review_score", type number}, {"reviewed_orders", Int64.Type}, {"freight_share_pct", type number}})
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

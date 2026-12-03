@@ -1,0 +1,114 @@
+table mart_carrier_performance
+	lineageTag: 146d0521-6bf5-4377-a71f-deb8a12c4484
+
+	measure 'States Below Target' = CALCULATE ( COUNTROWS ( mart_carrier_performance ), mart_carrier_performance[status] = "below target" )
+		formatString: #,0
+		lineageTag: 5c2bba4f-d346-44e3-8347-ab8be35eed02
+
+	column carrier_id
+		dataType: string
+		lineageTag: 71ea9ee5-c694-4454-b1b8-32c442447b95
+		summarizeBy: none
+		sourceColumn: carrier_id
+
+	column carrier_name
+		dataType: string
+		lineageTag: 762cfab7-2dc0-4161-9984-0c5065a551c1
+		summarizeBy: none
+		sourceColumn: carrier_name
+
+	column service_level
+		dataType: string
+		lineageTag: 6756420f-7aee-4ab5-8b69-184f9a2830b9
+		summarizeBy: none
+		sourceColumn: service_level
+
+	column destination_state
+		dataType: string
+		lineageTag: 5cbfe62b-e4b7-4d36-92f4-4d0501d754a3
+		summarizeBy: none
+		sourceColumn: destination_state
+
+	column promised_days_min
+		dataType: int64
+		lineageTag: 807e0d30-544f-49c1-8883-abb65573ddfd
+		summarizeBy: sum
+		sourceColumn: promised_days_min
+
+	column promised_days_max
+		dataType: int64
+		lineageTag: 08d6b80e-9fd5-491a-a02e-e202b5a4943d
+		summarizeBy: sum
+		sourceColumn: promised_days_max
+
+	column cost_per_kg_brl
+		dataType: double
+		lineageTag: 3b6a0a60-f2da-44f0-8770-2541c1264ea1
+		summarizeBy: sum
+		sourceColumn: cost_per_kg_brl
+
+	column on_time_target_pct
+		dataType: double
+		lineageTag: d6135b87-33c9-419f-9a02-2b165acc63f2
+		summarizeBy: sum
+		sourceColumn: on_time_target_pct
+
+	column delivered_orders
+		dataType: int64
+		lineageTag: 8c278269-9751-420f-a262-a26d07f85ef8
+		summarizeBy: sum
+		sourceColumn: delivered_orders
+
+	column avg_delivery_days
+		dataType: double
+		lineageTag: 63890dd8-3669-4ec4-afeb-cf841da7cbeb
+		summarizeBy: sum
+		sourceColumn: avg_delivery_days
+
+	column on_time_pct
+		dataType: double
+		lineageTag: 23e83dfa-55a4-496c-8395-2bd0778dd8aa
+		summarizeBy: sum
+		sourceColumn: on_time_pct
+
+	column avg_days_vs_estimate
+		dataType: double
+		lineageTag: 9b6e695b-439c-4aff-a0b0-ac3ce0007bd2
+		summarizeBy: sum
+		sourceColumn: avg_days_vs_estimate
+
+	column on_time_gap_vs_target_pp
+		dataType: double
+		lineageTag: 0e8fcf13-7e4f-4603-8a43-2465dbad8d41
+		summarizeBy: sum
+		sourceColumn: on_time_gap_vs_target_pp
+
+	column avg_days_vs_promised_max
+		dataType: double
+		lineageTag: db17cada-bf1f-4383-8076-455295e270f3
+		summarizeBy: sum
+		sourceColumn: avg_days_vs_promised_max
+
+	column status
+		dataType: string
+		lineageTag: 43f3d738-2fb0-4ea4-9a1f-45dc52313e49
+		summarizeBy: none
+		sourceColumn: status
+
+	column includes_synthetic_figures
+		dataType: boolean
+		lineageTag: 99fb343b-1cc5-4a38-8f06-f28495140f79
+		summarizeBy: none
+		sourceColumn: includes_synthetic_figures
+
+	partition mart_carrier_performance = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "/mart_carrier_performance.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"carrier_id", type text}, {"carrier_name", type text}, {"service_level", type text}, {"destination_state", type text}, {"promised_days_min", Int64.Type}, {"promised_days_max", Int64.Type}, {"cost_per_kg_brl", type number}, {"on_time_target_pct", type number}, {"delivered_orders", Int64.Type}, {"avg_delivery_days", type number}, {"on_time_pct", type number}, {"avg_days_vs_estimate", type number}, {"on_time_gap_vs_target_pp", type number}, {"avg_days_vs_promised_max", type number}, {"status", type text}, {"includes_synthetic_figures", type logical}})
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

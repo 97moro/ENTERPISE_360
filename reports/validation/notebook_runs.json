@@ -1,0 +1,98 @@
+{
+  "generated_at": "2026-12-01T22:17:15",
+  "notebooks": [
+    {
+      "notebook": "01_data_quality_audit.ipynb",
+      "cells": 15,
+      "status": "PASS",
+      "cells_with_output": 7,
+      "seconds": 2.4
+    },
+    {
+      "notebook": "02_revenue_overview.ipynb",
+      "cells": 9,
+      "status": "PASS",
+      "cells_with_output": 4,
+      "seconds": 1.4
+    },
+    {
+      "notebook": "03_customer_cohorts.ipynb",
+      "cells": 7,
+      "status": "PASS",
+      "cells_with_output": 3,
+      "seconds": 1.5
+    },
+    {
+      "notebook": "04_customer_segmentation.ipynb",
+      "cells": 9,
+      "status": "PASS",
+      "cells_with_output": 4,
+      "seconds": 1.7
+    },
+    {
+      "notebook": "05_product_and_category_analysis.ipynb",
+      "cells": 11,
+      "status": "PASS",
+      "cells_with_output": 5,
+      "seconds": 1.7
+    },
+    {
+      "notebook": "06_seller_concentration.ipynb",
+      "cells": 9,
+      "status": "PASS",
+      "cells_with_output": 4,
+      "seconds": 1.4
+    },
+    {
+      "notebook": "07_delivery_and_logistics.ipynb",
+      "cells": 11,
+      "status": "PASS",
+      "cells_with_output": 5,
+      "seconds": 2.3
+    },
+    {
+      "notebook": "08_review_satisfaction.ipynb",
+      "cells": 9,
+      "status": "PASS",
+      "cells_with_output": 4,
+      "seconds": 1.8
+    },
+    {
+      "notebook": "09_payment_behaviour.ipynb",
+      "cells": 9,
+      "status": "PASS",
+      "cells_with_output": 4,
+      "seconds": 1.4
+    },
+    {
+      "notebook": "10_churn_analysis.ipynb",
+      "cells": 11,
+      "status": "PASS",
+      "cells_with_output": 5,
+      "seconds": 1.5
+    },
+    {
+      "notebook": "11_clv_analysis.ipynb",
+      "cells": 9,
+      "status": "PASS",
+      "cells_with_output": 4,
+      "seconds": 1.6
+    },
+    {
+      "notebook": "12_demand_forecasting.ipynb",
+      "cells": 11,
+      "status": "PASS",
+      "cells_with_output": 5,
+      "seconds": 1.3
+    },
+    {
+      "notebook": "13_financial_scenario.ipynb",
+      "cells": 12,
+      "status": "PASS",
+      "cells_with_output": 5,
+      "seconds": 1.5
+    }
+  ],
+  "failures": [],
+  "total_seconds": 21.5
+}

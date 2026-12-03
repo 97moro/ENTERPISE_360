@@ -1,0 +1,6 @@
+cluster_fine,customers,avg_recency_days,avg_orders,avg_revenue,revenue,customer_share_pct,revenue_share_pct,segment,segment_label
+3,27124,130.35404070196137,1.0,226.13113921250556,6133581.0200000005,28.32,45.29,High-value one-timers,"High-value one-timers (28.3% of customers, 45.3% of revenue)"
+4,21866,385.16345010518614,1.0,216.67789033202232,4737878.75,22.83,34.99,Mid-value one-timers,"Mid-value one-timers (22.8% of customers, 35.0% of revenue)"
+2,26042,132.03797711389294,1.0,45.25808386452653,1178611.02,27.19,8.7,Recent low-value one-timers,"Recent low-value one-timers (27.2% of customers, 8.7% of revenue)"
+1,2975,222.7344537815126,2.1152941176470588,260.35891092436975,774567.76,3.11,5.72,Lapsed repeat buyers,"Lapsed repeat buyers (3.1% of customers, 5.7% of revenue)"
+0,17767,393.30247087296675,1.0,40.35989362300895,717074.23,18.55,5.3,Dormant low-value one-timers,"Dormant low-value one-timers (18.6% of customers, 5.3% of revenue)"

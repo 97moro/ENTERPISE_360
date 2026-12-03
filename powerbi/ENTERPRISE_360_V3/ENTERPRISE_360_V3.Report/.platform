@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "ENTERPRISE_360_V3"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "5e109548-d431-4206-aa9e-cf311cc63c01"
+  }
+}

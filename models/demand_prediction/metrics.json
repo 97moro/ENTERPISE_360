@@ -1,0 +1,26 @@
+{
+  "model": "per-category weekly units (rolling-origin comparison)",
+  "categories_modelled": 10,
+  "horizon_weeks": 8,
+  "folds": 3,
+  "evaluation": "rolling origin per category, 3 folds x 8 weeks",
+  "median_wape_model": 33.48,
+  "median_wape_baseline": 35.25,
+  "median_wape_last_value": 36.5,
+  "median_wape_seasonal_naive": 56.75,
+  "categories_beating_baseline": 3,
+  "categories_beating_all_baselines": 3,
+  "winners": {
+    "mean_4_weeks": 4,
+    "gbm_recursive": 3,
+    "last_value": 3
+  },
+  "best_category": "bed_bath_table",
+  "recommendation": "Use the per-category winner rather than one method for every category: mean_4_weeks wins in 4 of 10 categories. Where the GBM loses, the baseline is the production choice.",
+  "limitations": [
+    "Category level only: SKU-level series are too sparse to model honestly.",
+    "No promotion, stock or price-change history exists in the source data.",
+    "8-week horizon with 3 folds: the comparison is short and should be re-run quarterly.",
+    "Category mix shifts (new categories entering) are not modelled."
+  ]
+}

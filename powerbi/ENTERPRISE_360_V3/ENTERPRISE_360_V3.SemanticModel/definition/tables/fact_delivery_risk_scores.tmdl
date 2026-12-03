@@ -1,0 +1,80 @@
+table fact_delivery_risk_scores
+	lineageTag: b6bc6fda-89e7-4454-aa63-27b620698956
+
+	column order_id
+		dataType: string
+		lineageTag: 230ee950-ccb6-48e4-afbc-b3b63ff3357d
+		summarizeBy: none
+		sourceColumn: order_id
+
+	column purchase_ts
+		dataType: string
+		lineageTag: 2131b036-c148-41dd-9d2d-721460a3910e
+		summarizeBy: none
+		sourceColumn: purchase_ts
+
+	column customer_state
+		dataType: string
+		lineageTag: 202c730c-c923-4408-b89e-af410ac28c8a
+		summarizeBy: none
+		sourceColumn: customer_state
+
+	column category_en
+		dataType: string
+		lineageTag: f83adade-ff5e-42a1-958d-503fb7069665
+		summarizeBy: none
+		sourceColumn: category_en
+
+	column promised_days
+		dataType: int64
+		lineageTag: 25da707f-b089-4baa-be3c-815f765eb852
+		summarizeBy: sum
+		sourceColumn: promised_days
+
+	column promise_bucket
+		dataType: string
+		lineageTag: 784cb7ab-ffe0-42f4-b0f0-16f8a0d516a6
+		summarizeBy: none
+		sourceColumn: promise_bucket
+
+	column distance_km
+		dataType: double
+		lineageTag: 0dbcf7f3-198c-4d5e-9fe9-1cef7507c908
+		summarizeBy: sum
+		sourceColumn: distance_km
+
+	column seller_prior_orders
+		dataType: int64
+		lineageTag: 781290e6-a968-4ea5-b2cf-da0c55b65a9b
+		summarizeBy: sum
+		sourceColumn: seller_prior_orders
+
+	column proba
+		dataType: double
+		lineageTag: c590c118-1aaa-489b-9053-3fb12a2d845e
+		summarizeBy: sum
+		sourceColumn: proba
+
+	column actual
+		dataType: int64
+		lineageTag: a3cfd197-1c8d-48c0-a5ca-7063f911a9ab
+		summarizeBy: sum
+		sourceColumn: actual
+
+	column flagged
+		dataType: boolean
+		lineageTag: 59f537cb-8a02-4199-b5eb-5779752da5f1
+		summarizeBy: none
+		sourceColumn: flagged
+
+	partition fact_delivery_risk_scores = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "/fact_delivery_risk_scores.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"order_id", type text}, {"purchase_ts", type text}, {"customer_state", type text}, {"category_en", type text}, {"promised_days", Int64.Type}, {"promise_bucket", type text}, {"distance_km", type number}, {"seller_prior_orders", Int64.Type}, {"proba", type number}, {"actual", Int64.Type}, {"flagged", type logical}})
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

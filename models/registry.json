@@ -1,0 +1,119 @@
+{
+  "generated_at": "2026-12-01T22:17:58",
+  "version": "2.0.0",
+  "data_window": [
+    "2017-01-01",
+    "2018-08-31"
+  ],
+  "models": [
+    {
+      "area": "delivery_risk",
+      "name": "Delivery delay risk",
+      "task": "binary classification",
+      "status": "production",
+      "headline": "Flags the riskiest 10% of orders; the promise window is the dominant signal.",
+      "primary_metric": "ROC AUC (holdout)",
+      "primary_value": 0.7368,
+      "artefacts_present": 5,
+      "artefacts_missing": [],
+      "limitations": [
+        "Only delivered orders are modelled (is_late is undefined otherwise): this scores 'will this delivery be late', not 'will this order be cancelled'.",
+        "No carrier identity, weather, traffic or warehouse load exists in the source data.",
+        "The promised date is a planning input, so part of what the model learns is the promise policy rather than physical delivery risk.",
+        "History features are zero/NULL for a seller's or category's first orders, which makes early-period scores less reliable.",
+        "Cost figures in threshold_economics are assumptions for illustration, not data."
+      ],
+      "metrics_file": "models/delivery_risk/metrics.json"
+    },
+    {
+      "area": "churn_prediction",
+      "name": "Repeat-purchase propensity",
+      "task": "binary classification",
+      "status": "experimental",
+      "headline": "Weak by nature: 97% of customers never repeat, so lift is about 1.5x.",
+      "primary_metric": "ROC AUC (holdout)",
+      "primary_value": 0.5803,
+      "artefacts_present": 2,
+      "artefacts_missing": [],
+      "limitations": [
+        "Only 3.1% of customers repeat, so the positive class is tiny and precision stays low.",
+        "First-order attributes carry weak signal; the honest lift is around 1.5x, not 3x.",
+        "180 days is an arbitrary horizon chosen to keep a clean time-based holdout.",
+        "No marketing-contact data exists, so campaign uplift cannot be measured.",
+        "A true churn model needs a subscription or an active-account concept, which this marketplace does not have."
+      ],
+      "metrics_file": "models/churn_prediction/metrics.json"
+    },
+    {
+      "area": "clv_estimation",
+      "name": "Customer value (180-day)",
+      "task": "regression",
+      "status": "ranking-only",
+      "headline": "Beats the naive baseline but not the zero baseline: use for ranking, not value.",
+      "primary_metric": "MAE (R$)",
+      "primary_value": 7.013,
+      "artefacts_present": 3,
+      "artefacts_missing": [],
+      "limitations": [
+        "Target is a 180-day window, not a lifetime: true CLV needs years of history.",
+        "97% of customers buy once, so most of the target is zero and MAE is dominated by zeros.",
+        "Costs are synthetic, so this is revenue-based value, not profit-based value.",
+        "Censoring: customers acquired late in the window cannot show a full 180 days."
+      ],
+      "metrics_file": "models/clv_estimation/metrics.json"
+    },
+    {
+      "area": "customer_segmentation",
+      "name": "Customer segmentation",
+      "task": "clustering",
+      "status": "production",
+      "headline": "Two real groups (one-timers vs repeaters); k=5 is a forced marketing cut.",
+      "primary_metric": "silhouette (k=2)",
+      "primary_value": 0.7055,
+      "artefacts_present": 4,
+      "artefacts_missing": [],
+      "limitations": [
+        "97% of customers buy once, so frequency carries little signal.",
+        "Clusters describe the observed 20-month window, not lifetime behaviour.",
+        "KMeans assumes roughly spherical clusters; RFM data is skewed even after log scaling."
+      ],
+      "metrics_file": "models/customer_segmentation/metrics.json"
+    },
+    {
+      "area": "sales_forecasting",
+      "name": "Weekly revenue forecast",
+      "task": "time-series forecasting",
+      "status": "production",
+      "headline": "The winning method is a 4-week mean; the gradient-boosting model loses.",
+      "primary_metric": "mean WAPE (rolling origin)",
+      "primary_value": 19.91,
+      "artefacts_present": 1,
+      "artefacts_missing": [],
+      "limitations": [
+        "87 weeks of history is barely one annual cycle; seasonality cannot be estimated.",
+        "No marketing, price, holiday or macro regressors exist for the real data.",
+        "Short horizons only (2-6 weeks); longer horizons are scenarios, not forecasts.",
+        "Revenue is measured on purchase date, so late-arriving order adjustments are ignored."
+      ],
+      "metrics_file": "models/sales_forecasting/metrics.json"
+    },
+    {
+      "area": "demand_prediction",
+      "name": "Category demand forecast",
+      "task": "time-series forecasting",
+      "status": "production",
+      "headline": "Per-category winner: GBM for some categories, baselines for others.",
+      "primary_metric": "median WAPE",
+      "primary_value": 33.48,
+      "artefacts_present": 2,
+      "artefacts_missing": [],
+      "limitations": [
+        "Category level only: SKU-level series are too sparse to model honestly.",
+        "No promotion, stock or price-change history exists in the source data.",
+        "8-week horizon with 3 folds: the comparison is short and should be re-run quarterly.",
+        "Category mix shifts (new categories entering) are not modelled."
+      ],
+      "metrics_file": "models/demand_prediction/metrics.json"
+    }
+  ]
+}

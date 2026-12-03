@@ -1,0 +1,217 @@
+carrier_id,carrier_name,service_level,destination_state,promised_days_min,promised_days_max,cost_per_kg_brl,on_time_target_pct
+C1,Atlas Express,standard,AC,8,12,2.5,90
+C1,Atlas Express,standard,AL,5,8,2.5,90
+C1,Atlas Express,standard,AM,8,12,2.5,90
+C1,Atlas Express,standard,AP,8,12,2.5,90
+C1,Atlas Express,standard,BA,5,8,2.5,90
+C1,Atlas Express,standard,CE,8,12,2.5,90
+C1,Atlas Express,standard,DF,3,5,2.5,90
+C1,Atlas Express,standard,ES,3,5,2.5,90
+C1,Atlas Express,standard,GO,3,5,2.5,90
+C1,Atlas Express,standard,MA,8,12,2.5,90
+C1,Atlas Express,standard,MG,3,5,2.5,90
+C1,Atlas Express,standard,MS,3,5,2.5,90
+C1,Atlas Express,standard,MT,5,8,2.5,90
+C1,Atlas Express,standard,PA,8,12,2.5,90
+C1,Atlas Express,standard,PB,5,8,2.5,90
+C1,Atlas Express,standard,PE,5,8,2.5,90
+C1,Atlas Express,standard,PI,8,12,2.5,90
+C1,Atlas Express,standard,PR,3,5,2.5,90
+C1,Atlas Express,standard,RJ,3,5,2.5,90
+C1,Atlas Express,standard,RN,5,8,2.5,90
+C1,Atlas Express,standard,RO,8,12,2.5,90
+C1,Atlas Express,standard,RR,8,12,2.5,90
+C1,Atlas Express,standard,RS,3,5,2.5,90
+C1,Atlas Express,standard,SC,3,5,2.5,90
+C1,Atlas Express,standard,SE,5,8,2.5,90
+C1,Atlas Express,standard,SP,3,5,2.5,90
+C1,Atlas Express,standard,TO,5,8,2.5,90
+C1,Atlas Express,express,AC,3,5,5.0,95
+C1,Atlas Express,express,AL,2,3,5.0,95
+C1,Atlas Express,express,AM,3,5,5.0,95
+C1,Atlas Express,express,AP,3,5,5.0,95
+C1,Atlas Express,express,BA,2,3,5.0,95
+C1,Atlas Express,express,CE,3,5,5.0,95
+C1,Atlas Express,express,DF,1,2,5.0,95
+C1,Atlas Express,express,ES,1,2,5.0,95
+C1,Atlas Express,express,GO,1,2,5.0,95
+C1,Atlas Express,express,MA,3,5,5.0,95
+C1,Atlas Express,express,MG,1,2,5.0,95
+C1,Atlas Express,express,MS,1,2,5.0,95
+C1,Atlas Express,express,MT,2,3,5.0,95
+C1,Atlas Express,express,PA,3,5,5.0,95
+C1,Atlas Express,express,PB,2,3,5.0,95
+C1,Atlas Express,express,PE,2,3,5.0,95
+C1,Atlas Express,express,PI,3,5,5.0,95
+C1,Atlas Express,express,PR,1,2,5.0,95
+C1,Atlas Express,express,RJ,1,2,5.0,95
+C1,Atlas Express,express,RN,2,3,5.0,95
+C1,Atlas Express,express,RO,3,5,5.0,95
+C1,Atlas Express,express,RR,3,5,5.0,95
+C1,Atlas Express,express,RS,1,2,5.0,95
+C1,Atlas Express,express,SC,1,2,5.0,95
+C1,Atlas Express,express,SE,2,3,5.0,95
+C1,Atlas Express,express,SP,1,2,5.0,95
+C1,Atlas Express,express,TO,2,3,5.0,95
+C2,Vetor Cargo,standard,AC,8,12,2.2,90
+C2,Vetor Cargo,standard,AL,5,8,2.2,90
+C2,Vetor Cargo,standard,AM,8,12,2.2,90
+C2,Vetor Cargo,standard,AP,8,12,2.2,90
+C2,Vetor Cargo,standard,BA,5,8,2.2,90
+C2,Vetor Cargo,standard,CE,8,12,2.2,90
+C2,Vetor Cargo,standard,DF,3,5,2.2,90
+C2,Vetor Cargo,standard,ES,3,5,2.2,90
+C2,Vetor Cargo,standard,GO,3,5,2.2,90
+C2,Vetor Cargo,standard,MA,8,12,2.2,90
+C2,Vetor Cargo,standard,MG,3,5,2.2,90
+C2,Vetor Cargo,standard,MS,3,5,2.2,90
+C2,Vetor Cargo,standard,MT,5,8,2.2,90
+C2,Vetor Cargo,standard,PA,8,12,2.2,90
+C2,Vetor Cargo,standard,PB,5,8,2.2,90
+C2,Vetor Cargo,standard,PE,5,8,2.2,90
+C2,Vetor Cargo,standard,PI,8,12,2.2,90
+C2,Vetor Cargo,standard,PR,3,5,2.2,90
+C2,Vetor Cargo,standard,RJ,3,5,2.2,90
+C2,Vetor Cargo,standard,RN,5,8,2.2,90
+C2,Vetor Cargo,standard,RO,8,12,2.2,90
+C2,Vetor Cargo,standard,RR,8,12,2.2,90
+C2,Vetor Cargo,standard,RS,3,5,2.2,90
+C2,Vetor Cargo,standard,SC,3,5,2.2,90
+C2,Vetor Cargo,standard,SE,5,8,2.2,90
+C2,Vetor Cargo,standard,SP,3,5,2.2,90
+C2,Vetor Cargo,standard,TO,5,8,2.2,90
+C2,Vetor Cargo,express,AC,3,5,4.6,95
+C2,Vetor Cargo,express,AL,2,3,4.6,95
+C2,Vetor Cargo,express,AM,3,5,4.6,95
+C2,Vetor Cargo,express,AP,3,5,4.6,95
+C2,Vetor Cargo,express,BA,2,3,4.6,95
+C2,Vetor Cargo,express,CE,3,5,4.6,95
+C2,Vetor Cargo,express,DF,1,2,4.6,95
+C2,Vetor Cargo,express,ES,1,2,4.6,95
+C2,Vetor Cargo,express,GO,1,2,4.6,95
+C2,Vetor Cargo,express,MA,3,5,4.6,95
+C2,Vetor Cargo,express,MG,1,2,4.6,95
+C2,Vetor Cargo,express,MS,1,2,4.6,95
+C2,Vetor Cargo,express,MT,2,3,4.6,95
+C2,Vetor Cargo,express,PA,3,5,4.6,95
+C2,Vetor Cargo,express,PB,2,3,4.6,95
+C2,Vetor Cargo,express,PE,2,3,4.6,95
+C2,Vetor Cargo,express,PI,3,5,4.6,95
+C2,Vetor Cargo,express,PR,1,2,4.6,95
+C2,Vetor Cargo,express,RJ,1,2,4.6,95
+C2,Vetor Cargo,express,RN,2,3,4.6,95
+C2,Vetor Cargo,express,RO,3,5,4.6,95
+C2,Vetor Cargo,express,RR,3,5,4.6,95
+C2,Vetor Cargo,express,RS,1,2,4.6,95
+C2,Vetor Cargo,express,SC,1,2,4.6,95
+C2,Vetor Cargo,express,SE,2,3,4.6,95
+C2,Vetor Cargo,express,SP,1,2,4.6,95
+C2,Vetor Cargo,express,TO,2,3,4.6,95
+C3,Brasil Fast Logistica,standard,AC,8,12,2.8,90
+C3,Brasil Fast Logistica,standard,AL,5,8,2.8,90
+C3,Brasil Fast Logistica,standard,AM,8,12,2.8,90
+C3,Brasil Fast Logistica,standard,AP,8,12,2.8,90
+C3,Brasil Fast Logistica,standard,BA,5,8,2.8,90
+C3,Brasil Fast Logistica,standard,CE,8,12,2.8,90
+C3,Brasil Fast Logistica,standard,DF,3,5,2.8,90
+C3,Brasil Fast Logistica,standard,ES,3,5,2.8,90
+C3,Brasil Fast Logistica,standard,GO,3,5,2.8,90
+C3,Brasil Fast Logistica,standard,MA,8,12,2.8,90
+C3,Brasil Fast Logistica,standard,MG,3,5,2.8,90
+C3,Brasil Fast Logistica,standard,MS,3,5,2.8,90
+C3,Brasil Fast Logistica,standard,MT,5,8,2.8,90
+C3,Brasil Fast Logistica,standard,PA,8,12,2.8,90
+C3,Brasil Fast Logistica,standard,PB,5,8,2.8,90
+C3,Brasil Fast Logistica,standard,PE,5,8,2.8,90
+C3,Brasil Fast Logistica,standard,PI,8,12,2.8,90
+C3,Brasil Fast Logistica,standard,PR,3,5,2.8,90
+C3,Brasil Fast Logistica,standard,RJ,3,5,2.8,90
+C3,Brasil Fast Logistica,standard,RN,5,8,2.8,90
+C3,Brasil Fast Logistica,standard,RO,8,12,2.8,90
+C3,Brasil Fast Logistica,standard,RR,8,12,2.8,90
+C3,Brasil Fast Logistica,standard,RS,3,5,2.8,90
+C3,Brasil Fast Logistica,standard,SC,3,5,2.8,90
+C3,Brasil Fast Logistica,standard,SE,5,8,2.8,90
+C3,Brasil Fast Logistica,standard,SP,3,5,2.8,90
+C3,Brasil Fast Logistica,standard,TO,5,8,2.8,90
+C3,Brasil Fast Logistica,express,AC,3,5,5.4,95
+C3,Brasil Fast Logistica,express,AL,2,3,5.4,95
+C3,Brasil Fast Logistica,express,AM,3,5,5.4,95
+C3,Brasil Fast Logistica,express,AP,3,5,5.4,95
+C3,Brasil Fast Logistica,express,BA,2,3,5.4,95
+C3,Brasil Fast Logistica,express,CE,3,5,5.4,95
+C3,Brasil Fast Logistica,express,DF,1,2,5.4,95
+C3,Brasil Fast Logistica,express,ES,1,2,5.4,95
+C3,Brasil Fast Logistica,express,GO,1,2,5.4,95
+C3,Brasil Fast Logistica,express,MA,3,5,5.4,95
+C3,Brasil Fast Logistica,express,MG,1,2,5.4,95
+C3,Brasil Fast Logistica,express,MS,1,2,5.4,95
+C3,Brasil Fast Logistica,express,MT,2,3,5.4,95
+C3,Brasil Fast Logistica,express,PA,3,5,5.4,95
+C3,Brasil Fast Logistica,express,PB,2,3,5.4,95
+C3,Brasil Fast Logistica,express,PE,2,3,5.4,95
+C3,Brasil Fast Logistica,express,PI,3,5,5.4,95
+C3,Brasil Fast Logistica,express,PR,1,2,5.4,95
+C3,Brasil Fast Logistica,express,RJ,1,2,5.4,95
+C3,Brasil Fast Logistica,express,RN,2,3,5.4,95
+C3,Brasil Fast Logistica,express,RO,3,5,5.4,95
+C3,Brasil Fast Logistica,express,RR,3,5,5.4,95
+C3,Brasil Fast Logistica,express,RS,1,2,5.4,95
+C3,Brasil Fast Logistica,express,SC,1,2,5.4,95
+C3,Brasil Fast Logistica,express,SE,2,3,5.4,95
+C3,Brasil Fast Logistica,express,SP,1,2,5.4,95
+C3,Brasil Fast Logistica,express,TO,2,3,5.4,95
+C4,Norte-Sul Transportes,standard,AC,8,12,2.0,90
+C4,Norte-Sul Transportes,standard,AL,5,8,2.0,90
+C4,Norte-Sul Transportes,standard,AM,8,12,2.0,90
+C4,Norte-Sul Transportes,standard,AP,8,12,2.0,90
+C4,Norte-Sul Transportes,standard,BA,5,8,2.0,90
+C4,Norte-Sul Transportes,standard,CE,8,12,2.0,90
+C4,Norte-Sul Transportes,standard,DF,3,5,2.0,90
+C4,Norte-Sul Transportes,standard,ES,3,5,2.0,90
+C4,Norte-Sul Transportes,standard,GO,3,5,2.0,90
+C4,Norte-Sul Transportes,standard,MA,8,12,2.0,90
+C4,Norte-Sul Transportes,standard,MG,3,5,2.0,90
+C4,Norte-Sul Transportes,standard,MS,3,5,2.0,90
+C4,Norte-Sul Transportes,standard,MT,5,8,2.0,90
+C4,Norte-Sul Transportes,standard,PA,8,12,2.0,90
+C4,Norte-Sul Transportes,standard,PB,5,8,2.0,90
+C4,Norte-Sul Transportes,standard,PE,5,8,2.0,90
+C4,Norte-Sul Transportes,standard,PI,8,12,2.0,90
+C4,Norte-Sul Transportes,standard,PR,3,5,2.0,90
+C4,Norte-Sul Transportes,standard,RJ,3,5,2.0,90
+C4,Norte-Sul Transportes,standard,RN,5,8,2.0,90
+C4,Norte-Sul Transportes,standard,RO,8,12,2.0,90
+C4,Norte-Sul Transportes,standard,RR,8,12,2.0,90
+C4,Norte-Sul Transportes,standard,RS,3,5,2.0,90
+C4,Norte-Sul Transportes,standard,SC,3,5,2.0,90
+C4,Norte-Sul Transportes,standard,SE,5,8,2.0,90
+C4,Norte-Sul Transportes,standard,SP,3,5,2.0,90
+C4,Norte-Sul Transportes,standard,TO,5,8,2.0,90
+C4,Norte-Sul Transportes,express,AC,3,5,4.2,95
+C4,Norte-Sul Transportes,express,AL,2,3,4.2,95
+C4,Norte-Sul Transportes,express,AM,3,5,4.2,95
+C4,Norte-Sul Transportes,express,AP,3,5,4.2,95
+C4,Norte-Sul Transportes,express,BA,2,3,4.2,95
+C4,Norte-Sul Transportes,express,CE,3,5,4.2,95
+C4,Norte-Sul Transportes,express,DF,1,2,4.2,95
+C4,Norte-Sul Transportes,express,ES,1,2,4.2,95
+C4,Norte-Sul Transportes,express,GO,1,2,4.2,95
+C4,Norte-Sul Transportes,express,MA,3,5,4.2,95
+C4,Norte-Sul Transportes,express,MG,1,2,4.2,95
+C4,Norte-Sul Transportes,express,MS,1,2,4.2,95
+C4,Norte-Sul Transportes,express,MT,2,3,4.2,95
+C4,Norte-Sul Transportes,express,PA,3,5,4.2,95
+C4,Norte-Sul Transportes,express,PB,2,3,4.2,95
+C4,Norte-Sul Transportes,express,PE,2,3,4.2,95
+C4,Norte-Sul Transportes,express,PI,3,5,4.2,95
+C4,Norte-Sul Transportes,express,PR,1,2,4.2,95
+C4,Norte-Sul Transportes,express,RJ,1,2,4.2,95
+C4,Norte-Sul Transportes,express,RN,2,3,4.2,95
+C4,Norte-Sul Transportes,express,RO,3,5,4.2,95
+C4,Norte-Sul Transportes,express,RR,3,5,4.2,95
+C4,Norte-Sul Transportes,express,RS,1,2,4.2,95
+C4,Norte-Sul Transportes,express,SC,1,2,4.2,95
+C4,Norte-Sul Transportes,express,SE,2,3,4.2,95
+C4,Norte-Sul Transportes,express,SP,1,2,4.2,95
+C4,Norte-Sul Transportes,express,TO,2,3,4.2,95

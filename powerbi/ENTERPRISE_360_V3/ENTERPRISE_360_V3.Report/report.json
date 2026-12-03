@@ -1,0 +1,513 @@
+{
+  "config": "{\"version\": \"5.43\", \"themeCollection\": {\"baseTheme\": {\"name\": \"CY24SU06\"}, \"customTheme\": {\"name\": \"ENTERPRISE 360 V3\"}}}",
+  "layoutOptimization": 0,
+  "resourcePackages": [
+    {
+      "resourcePackage": {
+        "name": "RegisteredResources",
+        "type": 2,
+        "items": [
+          {
+            "name": "ENTERPRISE_360_V3.json",
+            "type": 202,
+            "path": "ENTERPRISE_360_V3.json"
+          }
+        ]
+      }
+    }
+  ],
+  "sections": [
+    {
+      "name": "executive",
+      "displayName": "1 Executive Command Center",
+      "filters": "[]",
+      "ordinal": 0,
+      "visualContainers": [
+        {
+          "x": 24,
+          "y": 24,
+          "z": 0,
+          "width": 300,
+          "height": 110,
+          "config": "{\"name\": \"vce4d1a8d\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 24, \"y\": 24, \"z\": 0, \"width\": 300, \"height\": 110, \"tabOrder\": 0}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"fact_orders.Product Revenue\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"m\", \"Entity\": \"fact_orders\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Product Revenue\"}, \"Name\": \"fact_orders.Product Revenue\", \"NativeReferenceName\": \"Product Revenue\"}]}, \"drillFilterOtherVisuals\": true}}",
+          "filters": "[]"
+        },
+        {
+          "x": 336,
+          "y": 24,
+          "z": 0,
+          "width": 220,
+          "height": 110,
+          "config": "{\"name\": \"v6c2a0216\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 336, \"y\": 24, \"z\": 0, \"width\": 220, \"height\": 110, \"tabOrder\": 0}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"fact_orders.Orders\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"m\", \"Entity\": \"fact_orders\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Orders\"}, \"Name\": \"fact_orders.Orders\", \"NativeReferenceName\": \"Orders\"}]}, \"drillFilterOtherVisuals\": true}}",
+          "filters": "[]"
+        },
+        {
+          "x": 568,
+          "y": 24,
+          "z": 0,
+          "width": 220,
+          "height": 110,
+          "config": "{\"name\": \"v6d244286\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 568, \"y\": 24, \"z\": 0, \"width\": 220, \"height\": 110, \"tabOrder\": 0}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"fact_orders.AOV\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"m\", \"Entity\": \"fact_orders\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"AOV\"}, \"Name\": \"fact_orders.AOV\", \"NativeReferenceName\": \"AOV\"}]}, \"drillFilterOtherVisuals\": true}}",
+          "filters": "[]"
+        },
+        {
+          "x": 800,
+          "y": 24,
+          "z": 0,
+          "width": 220,
+          "height": 110,
+          "config": "{\"name\": \"vf9d3a887\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 800, \"y\": 24, \"z\": 0, \"width\": 220, \"height\": 110, \"tabOrder\": 0}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"fact_orders.Late Rate %\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"m\", \"Entity\": \"fact_orders\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Late Rate %\"}, \"Name\": \"fact_orders.Late Rate %\", \"NativeReferenceName\": \"Late Rate %\"}]}, \"drillFilterOtherVisuals\": true}}",
+          "filters": "[]"
+        },
+        {
+          "x": 1032,
+          "y": 24,
+          "z": 0,
+          "width": 220,
+          "height": 110,
+          "config": "{\"name\": \"v80c4731f\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 1032, \"y\": 24, \"z\": 0, \"width\": 220, \"height\": 110, \"tabOrder\": 0}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"fact_orders.Avg Review\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"m\", \"Entity\": \"fact_orders\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Avg Review\"}, \"Name\": \"fact_orders.Avg Review\", \"NativeReferenceName\": \"Avg Review\"}]}, \"drillFilterOtherVisuals\": true}}",
+          "filters": "[]"
+        },
+        {
+          "x": 24,
+          "y": 150,
+          "z": 0,
+          "width": 760,
+          "height": 300,
+          "config": "{\"name\": \"v8157869d\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 24, \"y\": 150, \"z\": 0, \"width\": 760, \"height\": 300, \"tabOrder\": 0}}], \"singleVisual\": {\"visualType\": \"lineChart\", \"projections\": {\"Category\": [{\"queryRef\": \"mart_monthly_revenue.year_month\"}], \"Y\": [{\"queryRef\": \"mart_monthly_revenue.revenue\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"f\", \"Entity\": \"mart_monthly_revenue\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"f\"}}, \"Property\": \"year_month\"}, \"Name\": \"mart_monthly_revenue.year_month\", \"NativeReferenceName\": \"year_month\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"f\"}}, \"Property\": \"revenue\"}, \"Name\": \"mart_monthly_revenue.revenue\", \"NativeReferenceName\": \"revenue\"}]}, \"drillFilterOtherVisuals\": true}}",
+          "filters": "[]"
+        },
+        {
+          "x": 800,
+          "y": 150,
+          "z": 0,
+          "width": 452,
+          "height": 300,
+          "config": "{\"name\": \"vaa4aa8a1\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 800, \"y\": 150, \"z\": 0, \"width\": 452, \"height\": 300, \"tabOrder\": 0}}], \"singleVisual\": {\"visualType\": \"clusteredBarChart\", \"projections\": {\"Category\": [{\"queryRef\": \"mart_category_performance.category_en\"}], \"Y\": [{\"queryRef\": \"mart_category_performance.revenue\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"f\", \"Entity\": \"mart_category_performance\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"f\"}}, \"Property\": \"category_en\"}, \"Name\": \"mart_category_performance.category_en\", \"NativeReferenceName\": \"category_en\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"f\"}}, \"Property\": \"revenue\"}, \"Name\": \"mart_category_performance.revenue\", \"NativeReferenceName\": \"revenue\"}]}, \"drillFilterOtherVisuals\": true}}",
+          "filters": "[]"
+        },
+        {
+          "x": 24,
+          "y": 466,
+          "z": 0,
+          "width": 1228,
+          "height": 230,
+          "config": "{\"name\": \"v4fcebf9f\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 24, \"y\": 466, \"z\": 0, \"width\": 1228, \"height\": 230, \"tabOrder\": 0}}], \"singleVisual\": {\"visualType\": \"tableEx\", \"projections\": {\"Values\": [{\"queryRef\": \"mart_state_performance.state\"}, {\"queryRef\": \"mart_state_performance.revenue\"}, {\"queryRef\": \"mart_state_performance.orders\"}, {\"queryRef\": \"mart_state_performance.late_rate_pct\"}, {\"queryRef\": \"mart_state_performance.avg_review_score\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"f\", \"Entity\": \"mart_state_performance\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"f\"}}, \"Property\": \"state\"}, \"Name\": \"mart_state_performance.state\", \"NativeReferenceName\": \"state\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"f\"}}, \"Property\": \"revenue\"}, \"Name\": \"mart_state_performance.revenue\", \"NativeReferenceName\": \"revenue\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"f\"}}, \"Property\": \"orders\"}, \"Name\": \"mart_state_performance.orders\", \"NativeReferenceName\": \"orders\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"f\"}}, \"Property\": \"late_rate_pct\"}, \"Name\": \"mart_state_performance.late_rate_pct\", \"NativeReferenceName\": \"late_rate_pct\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"f\"}}, \"Property\": \"avg_review_score\"}, \"Name\": \"mart_state_performance.avg_review_score\", \"NativeReferenceName\": \"avg_review_score\"}]}, \"drillFilterOtherVisuals\": true}}",
+          "filters": "[]"
+        }
+      ],
+      "config": "{}",
+      "displayOption": 1,
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "name": "financial",
+      "displayName": "2 Financial Intelligence",
+      "filters": "[]",
+      "ordinal": 1,
+      "visualContainers": [
+        {
+          "x": 24,
+          "y": 24,
+          "z": 0,
+          "width": 280,
+          "height": 110,
+          "config": "{\"name\": \"v772808d0\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 24, \"y\": 24, \"z\": 0, \"width\": 280, \"height\": 110, \"tabOrder\": 0}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"mart_financial_pnl.Revenue (P&L)\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"m\", \"Entity\": \"mart_financial_pnl\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Revenue (P&L)\"}, \"Name\": \"mart_financial_pnl.Revenue (P&L)\", \"NativeReferenceName\": \"Revenue (P&L)\"}]}, \"drillFilterOtherVisuals\": true}}",
+          "filters": "[]"
+        },
+        {
+          "x": 316,
+          "y": 24,
+          "z": 0,
+          "width": 280,
+          "height": 110,
+          "config": "{\"name\": \"v87802b24\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 316, \"y\": 24, \"z\": 0, \"width\": 280, \"height\": 110, \"tabOrder\": 0}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"mart_financial_pnl.Gross Profit\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"m\", \"Entity\": \"mart_financial_pnl\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Gross Profit\"}, \"Name\": \"mart_financial_pnl.Gross Profit\", \"NativeReferenceName\": \"Gross Profit\"}]}, \"drillFilterOtherVisuals\": true}}",
+          "filters": "[]"
+        },
+        {
+          "x": 608,
+          "y": 24,
+          "z": 0,
+          "width": 280,
+          "height": 110,
+          "config": "{\"name\": \"v6b4da705\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 608, \"y\": 24, \"z\": 0, \"width\": 280, \"height\": 110, \"tabOrder\": 0}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"mart_financial_pnl.Gross Margin %\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"m\", \"Entity\": \"mart_financial_pnl\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Gross Margin %\"}, \"Name\": \"mart_financial_pnl.Gross Margin %\", \"NativeReferenceName\": \"Gross Margin %\"}]}, \"drillFilterOtherVisuals\": true}}",
+          "filters": "[]"
+        },
+        {
+          "x": 900,
+          "y": 24,
+          "z": 0,
+          "width": 352,
+          "height": 110,
+          "config": "{\"name\": \"v86c776ec\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 900, \"y\": 24, \"z\": 0, \"width\": 352, \"height\": 110, \"tabOrder\": 0}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"mart_financial_pnl.Operating Margin %\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"m\", \"Entity\": \"mart_financial_pnl\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Operating Margin %\"}, \"Name\": \"mart_financial_pnl.Operating Margin %\", \"NativeReferenceName\": \"Operating Margin %\"}]}, \"drillFilterOtherVisuals\": true}}",
+          "filters": "[]"
+        },
+        {
+          "x": 24,
+          "y": 150,
+          "z": 0,
+          "width": 600,
+          "height": 300,
+          "config": "{\"name\": \"v892f4046\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 24, \"y\": 150, \"z\": 0, \"width\": 600, \"height\": 300, \"tabOrder\": 0}}], \"singleVisual\": {\"visualType\": \"lineChart\", \"projections\": {\"Category\": [{\"queryRef\": \"mart_financial_pnl.year_month\"}], \"Y\": [{\"queryRef\": \"mart_financial_pnl.revenue\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"f\", \"Entity\": \"mart_financial_pnl\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"f\"}}, \"Property\": \"year_month\"}, \"Name\": \"mart_financial_pnl.year_month\", \"NativeReferenceName\": \"year_month\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"f\"}}, \"Property\": \"revenue\"}, \"Name\": \"mart_financial_pnl.revenue\", \"NativeReferenceName\": \"revenue\"}]}, \"drillFilterOtherVisuals\": true}}",
+          "filters": "[]"
+        },
+        {
+          "x": 640,
+          "y": 150,
+          "z": 0,
+          "width": 612,
+          "height": 300,
+          "config": "{\"name\": \"v0037a36a\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 640, \"y\": 150, \"z\": 0, \"width\": 612, \"height\": 300, \"tabOrder\": 0}}], \"singleVisual\": {\"visualType\": \"clusteredColumnChart\", \"projections\": {\"Category\": [{\"queryRef\": \"mart_financial_pnl.year_month\"}], \"Y\": [{\"queryRef\": \"mart_financial_pnl.gross_profit\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"f\", \"Entity\": \"mart_financial_pnl\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"f\"}}, \"Property\": \"year_month\"}, \"Name\": \"mart_financial_pnl.year_month\", \"NativeReferenceName\": \"year_month\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"f\"}}, \"Property\": \"gross_profit\"}, \"Name\": \"mart_financial_pnl.gross_profit\", \"NativeReferenceName\": \"gross_profit\"}]}, \"drillFilterOtherVisuals\": true}}",
+          "filters": "[]"
+        },
+        {
+          "x": 24,
+          "y": 466,
+          "z": 0,
+          "width": 1228,
+          "height": 230,
+          "config": "{\"name\": \"vd35ab44c\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 24, \"y\": 466, \"z\": 0, \"width\": 1228, \"height\": 230, \"tabOrder\": 0}}], \"singleVisual\": {\"visualType\": \"tableEx\", \"projections\": {\"Values\": [{\"queryRef\": \"mart_financial_pnl.year_month\"}, {\"queryRef\": \"mart_financial_pnl.revenue\"}, {\"queryRef\": \"mart_financial_pnl.cogs\"}, {\"queryRef\": \"mart_financial_pnl.shipping_cost\"}, {\"queryRef\": \"mart_financial_pnl.marketplace_fee\"}, {\"queryRef\": \"mart_financial_pnl.tax\"}, {\"queryRef\": \"mart_financial_pnl.operating_profit\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"f\", \"Entity\": \"mart_financial_pnl\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"f\"}}, \"Property\": \"year_month\"}, \"Name\": \"mart_financial_pnl.year_month\", \"NativeReferenceName\": \"year_month\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"f\"}}, \"Property\": \"revenue\"}, \"Name\": \"mart_financial_pnl.revenue\", \"NativeReferenceName\": \"revenue\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"f\"}}, \"Property\": \"cogs\"}, \"Name\": \"mart_financial_pnl.cogs\", \"NativeReferenceName\": \"cogs\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"f\"}}, \"Property\": \"shipping_cost\"}, \"Name\": \"mart_financial_pnl.shipping_cost\", \"NativeReferenceName\": \"shipping_cost\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"f\"}}, \"Property\": \"marketplace_fee\"}, \"Name\": \"mart_financial_pnl.marketplace_fee\", \"NativeReferenceName\": \"marketplace_fee\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"f\"}}, \"Property\": \"tax\"}, \"Name\": \"mart_financial_pnl.tax\", \"NativeReferenceName\": \"tax\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"f\"}}, \"Property\": \"operating_profit\"}, \"Name\": \"mart_financial_pnl.operating_profit\", \"NativeReferenceName\": \"operating_profit\"}]}, \"drillFilterOtherVisuals\": true}}",
+          "filters": "[]"
+        }
+      ],
+      "config": "{}",
+      "displayOption": 1,
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "name": "inventory",
+      "displayName": "3 Inventory Intelligence",
+      "filters": "[]",
+      "ordinal": 2,
+      "visualContainers": [
+        {
+          "x": 24,
+          "y": 24,
+          "z": 0,
+          "width": 300,
+          "height": 110,
+          "config": "{\"name\": \"v4891a850\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 24, \"y\": 24, \"z\": 0, \"width\": 300, \"height\": 110, \"tabOrder\": 0}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"mart_inventory_health.Units on Hand\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"m\", \"Entity\": \"mart_inventory_health\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Units on Hand\"}, \"Name\": \"mart_inventory_health.Units on Hand\", \"NativeReferenceName\": \"Units on Hand\"}]}, \"drillFilterOtherVisuals\": true}}",
+          "filters": "[]"
+        },
+        {
+          "x": 336,
+          "y": 24,
+          "z": 0,
+          "width": 300,
+          "height": 110,
+          "config": "{\"name\": \"v7f73decf\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 336, \"y\": 24, \"z\": 0, \"width\": 300, \"height\": 110, \"tabOrder\": 0}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"mart_inventory_health.Out of Stock %\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"m\", \"Entity\": \"mart_inventory_health\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Out of Stock %\"}, \"Name\": \"mart_inventory_health.Out of Stock %\", \"NativeReferenceName\": \"Out of Stock %\"}]}, \"drillFilterOtherVisuals\": true}}",
+          "filters": "[]"
+        },
+        {
+          "x": 648,
+          "y": 24,
+          "z": 0,
+          "width": 300,
+          "height": 110,
+          "config": "{\"name\": \"vc86dbb78\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 648, \"y\": 24, \"z\": 0, \"width\": 300, \"height\": 110, \"tabOrder\": 0}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"mart_inventory_health.Months of Cover\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"m\", \"Entity\": \"mart_inventory_health\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Months of Cover\"}, \"Name\": \"mart_inventory_health.Months of Cover\", \"NativeReferenceName\": \"Months of Cover\"}]}, \"drillFilterOtherVisuals\": true}}",
+          "filters": "[]"
+        },
+        {
+          "x": 24,
+          "y": 150,
+          "z": 0,
+          "width": 600,
+          "height": 300,
+          "config": "{\"name\": \"v09d48c42\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 24, \"y\": 150, \"z\": 0, \"width\": 600, \"height\": 300, \"tabOrder\": 0}}], \"singleVisual\": {\"visualType\": \"clusteredBarChart\", \"projections\": {\"Category\": [{\"queryRef\": \"mart_inventory_health.category_en\"}], \"Y\": [{\"queryRef\": \"mart_inventory_health.units_on_hand\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"f\", \"Entity\": \"mart_inventory_health\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"f\"}}, \"Property\": \"category_en\"}, \"Name\": \"mart_inventory_health.category_en\", \"NativeReferenceName\": \"category_en\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"f\"}}, \"Property\": \"units_on_hand\"}, \"Name\": \"mart_inventory_health.units_on_hand\", \"NativeReferenceName\": \"units_on_hand\"}]}, \"drillFilterOtherVisuals\": true}}",
+          "filters": "[]"
+        },
+        {
+          "x": 640,
+          "y": 150,
+          "z": 0,
+          "width": 612,
+          "height": 300,
+          "config": "{\"name\": \"v09a1b360\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 640, \"y\": 150, \"z\": 0, \"width\": 612, \"height\": 300, \"tabOrder\": 0}}], \"singleVisual\": {\"visualType\": \"clusteredColumnChart\", \"projections\": {\"Category\": [{\"queryRef\": \"mart_inventory_health.year_month\"}], \"Y\": [{\"queryRef\": \"mart_inventory_health.out_of_stock_rows\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"f\", \"Entity\": \"mart_inventory_health\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"f\"}}, \"Property\": \"year_month\"}, \"Name\": \"mart_inventory_health.year_month\", \"NativeReferenceName\": \"year_month\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"f\"}}, \"Property\": \"out_of_stock_rows\"}, \"Name\": \"mart_inventory_health.out_of_stock_rows\", \"NativeReferenceName\": \"out_of_stock_rows\"}]}, \"drillFilterOtherVisuals\": true}}",
+          "filters": "[]"
+        },
+        {
+          "x": 24,
+          "y": 466,
+          "z": 0,
+          "width": 1228,
+          "height": 230,
+          "config": "{\"name\": \"v9a7c23bd\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 24, \"y\": 466, \"z\": 0, \"width\": 1228, \"height\": 230, \"tabOrder\": 0}}], \"singleVisual\": {\"visualType\": \"tableEx\", \"projections\": {\"Values\": [{\"queryRef\": \"mart_inventory_health.year_month\"}, {\"queryRef\": \"mart_inventory_health.category_en\"}, {\"queryRef\": \"mart_inventory_health.units_on_hand\"}, {\"queryRef\": \"mart_inventory_health.units_sold\"}, {\"queryRef\": \"mart_inventory_health.months_of_cover\"}, {\"queryRef\": \"mart_inventory_health.out_of_stock_pct\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"f\", \"Entity\": \"mart_inventory_health\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"f\"}}, \"Property\": \"year_month\"}, \"Name\": \"mart_inventory_health.year_month\", \"NativeReferenceName\": \"year_month\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"f\"}}, \"Property\": \"category_en\"}, \"Name\": \"mart_inventory_health.category_en\", \"NativeReferenceName\": \"category_en\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"f\"}}, \"Property\": \"units_on_hand\"}, \"Name\": \"mart_inventory_health.units_on_hand\", \"NativeReferenceName\": \"units_on_hand\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"f\"}}, \"Property\": \"units_sold\"}, \"Name\": \"mart_inventory_health.units_sold\", \"NativeReferenceName\": \"units_sold\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"f\"}}, \"Property\": \"months_of_cover\"}, \"Name\": \"mart_inventory_health.months_of_cover\", \"NativeReferenceName\": \"months_of_cover\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"f\"}}, \"Property\": \"out_of_stock_pct\"}, \"Name\": \"mart_inventory_health.out_of_stock_pct\", \"NativeReferenceName\": \"out_of_stock_pct\"}]}, \"drillFilterOtherVisuals\": true}}",
+          "filters": "[]"
+        }
+      ],
+      "config": "{}",
+      "displayOption": 1,
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "name": "customer",
+      "displayName": "4 Customer Intelligence",
+      "filters": "[]",
+      "ordinal": 3,
+      "visualContainers": [
+        {
+          "x": 24,
+          "y": 24,
+          "z": 0,
+          "width": 300,
+          "height": 110,
+          "config": "{\"name\": \"v10992ecf\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 24, \"y\": 24, \"z\": 0, \"width\": 300, \"height\": 110, \"tabOrder\": 0}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"fact_orders.Customers\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"m\", \"Entity\": \"fact_orders\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Customers\"}, \"Name\": \"fact_orders.Customers\", \"NativeReferenceName\": \"Customers\"}]}, \"drillFilterOtherVisuals\": true}}",
+          "filters": "[]"
+        },
+        {
+          "x": 336,
+          "y": 24,
+          "z": 0,
+          "width": 300,
+          "height": 110,
+          "config": "{\"name\": \"va9ba670a\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 336, \"y\": 24, \"z\": 0, \"width\": 300, \"height\": 110, \"tabOrder\": 0}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"fact_orders.Repeat Rate %\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"m\", \"Entity\": \"fact_orders\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Repeat Rate %\"}, \"Name\": \"fact_orders.Repeat Rate %\", \"NativeReferenceName\": \"Repeat Rate %\"}]}, \"drillFilterOtherVisuals\": true}}",
+          "filters": "[]"
+        },
+        {
+          "x": 24,
+          "y": 150,
+          "z": 0,
+          "width": 600,
+          "height": 300,
+          "config": "{\"name\": \"v6d76a373\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 24, \"y\": 150, \"z\": 0, \"width\": 600, \"height\": 300, \"tabOrder\": 0}}], \"singleVisual\": {\"visualType\": \"clusteredBarChart\", \"projections\": {\"Category\": [{\"queryRef\": \"mart_customer_rfm.segment\"}], \"Y\": [{\"queryRef\": \"mart_customer_rfm.monetary\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"f\", \"Entity\": \"mart_customer_rfm\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"f\"}}, \"Property\": \"segment\"}, \"Name\": \"mart_customer_rfm.segment\", \"NativeReferenceName\": \"segment\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"f\"}}, \"Property\": \"monetary\"}, \"Name\": \"mart_customer_rfm.monetary\", \"NativeReferenceName\": \"monetary\"}]}, \"drillFilterOtherVisuals\": true}}",
+          "filters": "[]"
+        },
+        {
+          "x": 640,
+          "y": 150,
+          "z": 0,
+          "width": 612,
+          "height": 300,
+          "config": "{\"name\": \"v2b3cd1f4\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 640, \"y\": 150, \"z\": 0, \"width\": 612, \"height\": 300, \"tabOrder\": 0}}], \"singleVisual\": {\"visualType\": \"lineChart\", \"projections\": {\"Category\": [{\"queryRef\": \"mart_cohort_retention.cohort\"}], \"Y\": [{\"queryRef\": \"mart_cohort_retention.retention_pct\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"f\", \"Entity\": \"mart_cohort_retention\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"f\"}}, \"Property\": \"cohort\"}, \"Name\": \"mart_cohort_retention.cohort\", \"NativeReferenceName\": \"cohort\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"f\"}}, \"Property\": \"retention_pct\"}, \"Name\": \"mart_cohort_retention.retention_pct\", \"NativeReferenceName\": \"retention_pct\"}]}, \"drillFilterOtherVisuals\": true}}",
+          "filters": "[]"
+        },
+        {
+          "x": 24,
+          "y": 466,
+          "z": 0,
+          "width": 1228,
+          "height": 230,
+          "config": "{\"name\": \"v94ccd38e\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 24, \"y\": 466, \"z\": 0, \"width\": 1228, \"height\": 230, \"tabOrder\": 0}}], \"singleVisual\": {\"visualType\": \"tableEx\", \"projections\": {\"Values\": [{\"queryRef\": \"mart_customer_rfm.segment\"}, {\"queryRef\": \"mart_customer_rfm.frequency\"}, {\"queryRef\": \"mart_customer_rfm.monetary\"}, {\"queryRef\": \"mart_customer_rfm.avg_order_value\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"f\", \"Entity\": \"mart_customer_rfm\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"f\"}}, \"Property\": \"segment\"}, \"Name\": \"mart_customer_rfm.segment\", \"NativeReferenceName\": \"segment\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"f\"}}, \"Property\": \"frequency\"}, \"Name\": \"mart_customer_rfm.frequency\", \"NativeReferenceName\": \"frequency\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"f\"}}, \"Property\": \"monetary\"}, \"Name\": \"mart_customer_rfm.monetary\", \"NativeReferenceName\": \"monetary\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"f\"}}, \"Property\": \"avg_order_value\"}, \"Name\": \"mart_customer_rfm.avg_order_value\", \"NativeReferenceName\": \"avg_order_value\"}]}, \"drillFilterOtherVisuals\": true}}",
+          "filters": "[]"
+        }
+      ],
+      "config": "{}",
+      "displayOption": 1,
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "name": "sales",
+      "displayName": "5 Sales Analytics",
+      "filters": "[]",
+      "ordinal": 4,
+      "visualContainers": [
+        {
+          "x": 24,
+          "y": 24,
+          "z": 0,
+          "width": 300,
+          "height": 110,
+          "config": "{\"name\": \"v48206de8\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 24, \"y\": 24, \"z\": 0, \"width\": 300, \"height\": 110, \"tabOrder\": 0}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"fact_orders.GMV\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"m\", \"Entity\": \"fact_orders\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"GMV\"}, \"Name\": \"fact_orders.GMV\", \"NativeReferenceName\": \"GMV\"}]}, \"drillFilterOtherVisuals\": true}}",
+          "filters": "[]"
+        },
+        {
+          "x": 336,
+          "y": 24,
+          "z": 0,
+          "width": 300,
+          "height": 110,
+          "config": "{\"name\": \"v8e573fc4\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 336, \"y\": 24, \"z\": 0, \"width\": 300, \"height\": 110, \"tabOrder\": 0}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"fact_orders.Items Sold\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"m\", \"Entity\": \"fact_orders\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Items Sold\"}, \"Name\": \"fact_orders.Items Sold\", \"NativeReferenceName\": \"Items Sold\"}]}, \"drillFilterOtherVisuals\": true}}",
+          "filters": "[]"
+        },
+        {
+          "x": 24,
+          "y": 150,
+          "z": 0,
+          "width": 1228,
+          "height": 300,
+          "config": "{\"name\": \"vda75c514\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 24, \"y\": 150, \"z\": 0, \"width\": 1228, \"height\": 300, \"tabOrder\": 0}}], \"singleVisual\": {\"visualType\": \"lineChart\", \"projections\": {\"Category\": [{\"queryRef\": \"mart_demand_series.week_start\"}], \"Y\": [{\"queryRef\": \"mart_demand_series.revenue\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"f\", \"Entity\": \"mart_demand_series\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"f\"}}, \"Property\": \"week_start\"}, \"Name\": \"mart_demand_series.week_start\", \"NativeReferenceName\": \"week_start\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"f\"}}, \"Property\": \"revenue\"}, \"Name\": \"mart_demand_series.revenue\", \"NativeReferenceName\": \"revenue\"}]}, \"drillFilterOtherVisuals\": true}}",
+          "filters": "[]"
+        },
+        {
+          "x": 24,
+          "y": 466,
+          "z": 0,
+          "width": 1228,
+          "height": 230,
+          "config": "{\"name\": \"vd7e7fcea\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 24, \"y\": 466, \"z\": 0, \"width\": 1228, \"height\": 230, \"tabOrder\": 0}}], \"singleVisual\": {\"visualType\": \"tableEx\", \"projections\": {\"Values\": [{\"queryRef\": \"mart_product_performance.product_key\"}, {\"queryRef\": \"mart_product_performance.category_en\"}, {\"queryRef\": \"mart_product_performance.revenue\"}, {\"queryRef\": \"mart_product_performance.units_sold\"}, {\"queryRef\": \"mart_product_performance.revenue_rank\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"f\", \"Entity\": \"mart_product_performance\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"f\"}}, \"Property\": \"product_key\"}, \"Name\": \"mart_product_performance.product_key\", \"NativeReferenceName\": \"product_key\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"f\"}}, \"Property\": \"category_en\"}, \"Name\": \"mart_product_performance.category_en\", \"NativeReferenceName\": \"category_en\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"f\"}}, \"Property\": \"revenue\"}, \"Name\": \"mart_product_performance.revenue\", \"NativeReferenceName\": \"revenue\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"f\"}}, \"Property\": \"units_sold\"}, \"Name\": \"mart_product_performance.units_sold\", \"NativeReferenceName\": \"units_sold\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"f\"}}, \"Property\": \"revenue_rank\"}, \"Name\": \"mart_product_performance.revenue_rank\", \"NativeReferenceName\": \"revenue_rank\"}]}, \"drillFilterOtherVisuals\": true}}",
+          "filters": "[]"
+        }
+      ],
+      "config": "{}",
+      "displayOption": 1,
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "name": "supply",
+      "displayName": "6 Supply Chain Analytics",
+      "filters": "[]",
+      "ordinal": 5,
+      "visualContainers": [
+        {
+          "x": 24,
+          "y": 24,
+          "z": 0,
+          "width": 300,
+          "height": 110,
+          "config": "{\"name\": \"v896a2e0a\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 24, \"y\": 24, \"z\": 0, \"width\": 300, \"height\": 110, \"tabOrder\": 0}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"fact_orders.Late Rate %\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"m\", \"Entity\": \"fact_orders\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Late Rate %\"}, \"Name\": \"fact_orders.Late Rate %\", \"NativeReferenceName\": \"Late Rate %\"}]}, \"drillFilterOtherVisuals\": true}}",
+          "filters": "[]"
+        },
+        {
+          "x": 336,
+          "y": 24,
+          "z": 0,
+          "width": 300,
+          "height": 110,
+          "config": "{\"name\": \"ve0ec6656\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 336, \"y\": 24, \"z\": 0, \"width\": 300, \"height\": 110, \"tabOrder\": 0}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"fact_orders.Avg Delivery Days\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"m\", \"Entity\": \"fact_orders\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Avg Delivery Days\"}, \"Name\": \"fact_orders.Avg Delivery Days\", \"NativeReferenceName\": \"Avg Delivery Days\"}]}, \"drillFilterOtherVisuals\": true}}",
+          "filters": "[]"
+        },
+        {
+          "x": 648,
+          "y": 24,
+          "z": 0,
+          "width": 300,
+          "height": 110,
+          "config": "{\"name\": \"va50d89dd\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 648, \"y\": 24, \"z\": 0, \"width\": 300, \"height\": 110, \"tabOrder\": 0}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"mart_carrier_performance.States Below Target\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"m\", \"Entity\": \"mart_carrier_performance\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"States Below Target\"}, \"Name\": \"mart_carrier_performance.States Below Target\", \"NativeReferenceName\": \"States Below Target\"}]}, \"drillFilterOtherVisuals\": true}}",
+          "filters": "[]"
+        },
+        {
+          "x": 24,
+          "y": 150,
+          "z": 0,
+          "width": 600,
+          "height": 300,
+          "config": "{\"name\": \"v3d1cd8cf\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 24, \"y\": 150, \"z\": 0, \"width\": 600, \"height\": 300, \"tabOrder\": 0}}], \"singleVisual\": {\"visualType\": \"clusteredColumnChart\", \"projections\": {\"Category\": [{\"queryRef\": \"mart_delivery_performance.year_month\"}], \"Y\": [{\"queryRef\": \"mart_delivery_performance.on_time_pct\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"f\", \"Entity\": \"mart_delivery_performance\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"f\"}}, \"Property\": \"year_month\"}, \"Name\": \"mart_delivery_performance.year_month\", \"NativeReferenceName\": \"year_month\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"f\"}}, \"Property\": \"on_time_pct\"}, \"Name\": \"mart_delivery_performance.on_time_pct\", \"NativeReferenceName\": \"on_time_pct\"}]}, \"drillFilterOtherVisuals\": true}}",
+          "filters": "[]"
+        },
+        {
+          "x": 640,
+          "y": 150,
+          "z": 0,
+          "width": 612,
+          "height": 300,
+          "config": "{\"name\": \"v45f60f20\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 640, \"y\": 150, \"z\": 0, \"width\": 612, \"height\": 300, \"tabOrder\": 0}}], \"singleVisual\": {\"visualType\": \"clusteredBarChart\", \"projections\": {\"Category\": [{\"queryRef\": \"mart_carrier_performance.carrier_name\"}], \"Y\": [{\"queryRef\": \"mart_carrier_performance.on_time_pct\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"f\", \"Entity\": \"mart_carrier_performance\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"f\"}}, \"Property\": \"carrier_name\"}, \"Name\": \"mart_carrier_performance.carrier_name\", \"NativeReferenceName\": \"carrier_name\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"f\"}}, \"Property\": \"on_time_pct\"}, \"Name\": \"mart_carrier_performance.on_time_pct\", \"NativeReferenceName\": \"on_time_pct\"}]}, \"drillFilterOtherVisuals\": true}}",
+          "filters": "[]"
+        },
+        {
+          "x": 24,
+          "y": 466,
+          "z": 0,
+          "width": 1228,
+          "height": 230,
+          "config": "{\"name\": \"v49a3dad1\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 24, \"y\": 466, \"z\": 0, \"width\": 1228, \"height\": 230, \"tabOrder\": 0}}], \"singleVisual\": {\"visualType\": \"tableEx\", \"projections\": {\"Values\": [{\"queryRef\": \"mart_carrier_performance.carrier_name\"}, {\"queryRef\": \"mart_carrier_performance.destination_state\"}, {\"queryRef\": \"mart_carrier_performance.on_time_target_pct\"}, {\"queryRef\": \"mart_carrier_performance.on_time_pct\"}, {\"queryRef\": \"mart_carrier_performance.status\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"f\", \"Entity\": \"mart_carrier_performance\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"f\"}}, \"Property\": \"carrier_name\"}, \"Name\": \"mart_carrier_performance.carrier_name\", \"NativeReferenceName\": \"carrier_name\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"f\"}}, \"Property\": \"destination_state\"}, \"Name\": \"mart_carrier_performance.destination_state\", \"NativeReferenceName\": \"destination_state\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"f\"}}, \"Property\": \"on_time_target_pct\"}, \"Name\": \"mart_carrier_performance.on_time_target_pct\", \"NativeReferenceName\": \"on_time_target_pct\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"f\"}}, \"Property\": \"on_time_pct\"}, \"Name\": \"mart_carrier_performance.on_time_pct\", \"NativeReferenceName\": \"on_time_pct\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"f\"}}, \"Property\": \"status\"}, \"Name\": \"mart_carrier_performance.status\", \"NativeReferenceName\": \"status\"}]}, \"drillFilterOtherVisuals\": true}}",
+          "filters": "[]"
+        }
+      ],
+      "config": "{}",
+      "displayOption": 1,
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "name": "predictive",
+      "displayName": "7 Predictive Intelligence",
+      "filters": "[]",
+      "ordinal": 6,
+      "visualContainers": [
+        {
+          "x": 24,
+          "y": 24,
+          "z": 0,
+          "width": 300,
+          "height": 110,
+          "config": "{\"name\": \"vfc81ccd0\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 24, \"y\": 24, \"z\": 0, \"width\": 300, \"height\": 110, \"tabOrder\": 0}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"fact_orders.Orders\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"m\", \"Entity\": \"fact_orders\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Orders\"}, \"Name\": \"fact_orders.Orders\", \"NativeReferenceName\": \"Orders\"}]}, \"drillFilterOtherVisuals\": true}}",
+          "filters": "[]"
+        },
+        {
+          "x": 24,
+          "y": 150,
+          "z": 0,
+          "width": 600,
+          "height": 300,
+          "config": "{\"name\": \"v1d372150\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 24, \"y\": 150, \"z\": 0, \"width\": 600, \"height\": 300, \"tabOrder\": 0}}], \"singleVisual\": {\"visualType\": \"clusteredColumnChart\", \"projections\": {\"Category\": [{\"queryRef\": \"fact_delivery_risk_scores.promise_bucket\"}], \"Y\": [{\"queryRef\": \"fact_delivery_risk_scores.proba\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"f\", \"Entity\": \"fact_delivery_risk_scores\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"f\"}}, \"Property\": \"promise_bucket\"}, \"Name\": \"fact_delivery_risk_scores.promise_bucket\", \"NativeReferenceName\": \"promise_bucket\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"f\"}}, \"Property\": \"proba\"}, \"Name\": \"fact_delivery_risk_scores.proba\", \"NativeReferenceName\": \"proba\"}]}, \"drillFilterOtherVisuals\": true}}",
+          "filters": "[]"
+        },
+        {
+          "x": 640,
+          "y": 150,
+          "z": 0,
+          "width": 612,
+          "height": 300,
+          "config": "{\"name\": \"va972fde7\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 640, \"y\": 150, \"z\": 0, \"width\": 612, \"height\": 300, \"tabOrder\": 0}}], \"singleVisual\": {\"visualType\": \"clusteredColumnChart\", \"projections\": {\"Category\": [{\"queryRef\": \"fact_delivery_risk_scores.customer_state\"}], \"Y\": [{\"queryRef\": \"fact_delivery_risk_scores.flagged\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"f\", \"Entity\": \"fact_delivery_risk_scores\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"f\"}}, \"Property\": \"customer_state\"}, \"Name\": \"fact_delivery_risk_scores.customer_state\", \"NativeReferenceName\": \"customer_state\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"f\"}}, \"Property\": \"flagged\"}, \"Name\": \"fact_delivery_risk_scores.flagged\", \"NativeReferenceName\": \"flagged\"}]}, \"drillFilterOtherVisuals\": true}}",
+          "filters": "[]"
+        },
+        {
+          "x": 24,
+          "y": 466,
+          "z": 0,
+          "width": 1228,
+          "height": 230,
+          "config": "{\"name\": \"v9e2c5124\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 24, \"y\": 466, \"z\": 0, \"width\": 1228, \"height\": 230, \"tabOrder\": 0}}], \"singleVisual\": {\"visualType\": \"tableEx\", \"projections\": {\"Values\": [{\"queryRef\": \"fact_delivery_risk_scores.order_id\"}, {\"queryRef\": \"fact_delivery_risk_scores.customer_state\"}, {\"queryRef\": \"fact_delivery_risk_scores.promised_days\"}, {\"queryRef\": \"fact_delivery_risk_scores.proba\"}, {\"queryRef\": \"fact_delivery_risk_scores.actual\"}, {\"queryRef\": \"fact_delivery_risk_scores.flagged\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"f\", \"Entity\": \"fact_delivery_risk_scores\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"f\"}}, \"Property\": \"order_id\"}, \"Name\": \"fact_delivery_risk_scores.order_id\", \"NativeReferenceName\": \"order_id\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"f\"}}, \"Property\": \"customer_state\"}, \"Name\": \"fact_delivery_risk_scores.customer_state\", \"NativeReferenceName\": \"customer_state\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"f\"}}, \"Property\": \"promised_days\"}, \"Name\": \"fact_delivery_risk_scores.promised_days\", \"NativeReferenceName\": \"promised_days\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"f\"}}, \"Property\": \"proba\"}, \"Name\": \"fact_delivery_risk_scores.proba\", \"NativeReferenceName\": \"proba\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"f\"}}, \"Property\": \"actual\"}, \"Name\": \"fact_delivery_risk_scores.actual\", \"NativeReferenceName\": \"actual\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"f\"}}, \"Property\": \"flagged\"}, \"Name\": \"fact_delivery_risk_scores.flagged\", \"NativeReferenceName\": \"flagged\"}]}, \"drillFilterOtherVisuals\": true}}",
+          "filters": "[]"
+        }
+      ],
+      "config": "{}",
+      "displayOption": 1,
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "name": "quality",
+      "displayName": "8 Data Quality Center",
+      "filters": "[]",
+      "ordinal": 7,
+      "visualContainers": [
+        {
+          "x": 24,
+          "y": 24,
+          "z": 0,
+          "width": 300,
+          "height": 110,
+          "config": "{\"name\": \"vb0872bfc\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 24, \"y\": 24, \"z\": 0, \"width\": 300, \"height\": 110, \"tabOrder\": 0}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"mart_data_quality.Quality Checks\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"m\", \"Entity\": \"mart_data_quality\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Quality Checks\"}, \"Name\": \"mart_data_quality.Quality Checks\", \"NativeReferenceName\": \"Quality Checks\"}]}, \"drillFilterOtherVisuals\": true}}",
+          "filters": "[]"
+        },
+        {
+          "x": 336,
+          "y": 24,
+          "z": 0,
+          "width": 300,
+          "height": 110,
+          "config": "{\"name\": \"ve1902bdc\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 336, \"y\": 24, \"z\": 0, \"width\": 300, \"height\": 110, \"tabOrder\": 0}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"mart_data_quality.Checks Needing Review\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"m\", \"Entity\": \"mart_data_quality\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Checks Needing Review\"}, \"Name\": \"mart_data_quality.Checks Needing Review\", \"NativeReferenceName\": \"Checks Needing Review\"}]}, \"drillFilterOtherVisuals\": true}}",
+          "filters": "[]"
+        },
+        {
+          "x": 24,
+          "y": 150,
+          "z": 0,
+          "width": 1228,
+          "height": 300,
+          "config": "{\"name\": \"v7f562cba\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 24, \"y\": 150, \"z\": 0, \"width\": 1228, \"height\": 300, \"tabOrder\": 0}}], \"singleVisual\": {\"visualType\": \"tableEx\", \"projections\": {\"Values\": [{\"queryRef\": \"mart_data_quality.area\"}, {\"queryRef\": \"mart_data_quality.check_name\"}, {\"queryRef\": \"mart_data_quality.metric_value\"}, {\"queryRef\": \"mart_data_quality.expected_value\"}, {\"queryRef\": \"mart_data_quality.difference\"}, {\"queryRef\": \"mart_data_quality.status\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"f\", \"Entity\": \"mart_data_quality\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"f\"}}, \"Property\": \"area\"}, \"Name\": \"mart_data_quality.area\", \"NativeReferenceName\": \"area\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"f\"}}, \"Property\": \"check_name\"}, \"Name\": \"mart_data_quality.check_name\", \"NativeReferenceName\": \"check_name\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"f\"}}, \"Property\": \"metric_value\"}, \"Name\": \"mart_data_quality.metric_value\", \"NativeReferenceName\": \"metric_value\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"f\"}}, \"Property\": \"expected_value\"}, \"Name\": \"mart_data_quality.expected_value\", \"NativeReferenceName\": \"expected_value\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"f\"}}, \"Property\": \"difference\"}, \"Name\": \"mart_data_quality.difference\", \"NativeReferenceName\": \"difference\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"f\"}}, \"Property\": \"status\"}, \"Name\": \"mart_data_quality.status\", \"NativeReferenceName\": \"status\"}]}, \"drillFilterOtherVisuals\": true}}",
+          "filters": "[]"
+        },
+        {
+          "x": 24,
+          "y": 466,
+          "z": 0,
+          "width": 1228,
+          "height": 230,
+          "config": "{\"name\": \"v8474c350\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 24, \"y\": 466, \"z\": 0, \"width\": 1228, \"height\": 230, \"tabOrder\": 0}}], \"singleVisual\": {\"visualType\": \"tableEx\", \"projections\": {\"Values\": [{\"queryRef\": \"mart_metric_bridge.metric\"}, {\"queryRef\": \"mart_metric_bridge.definition\"}, {\"queryRef\": \"mart_metric_bridge.window\"}, {\"queryRef\": \"mart_metric_bridge.value\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"f\", \"Entity\": \"mart_metric_bridge\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"f\"}}, \"Property\": \"metric\"}, \"Name\": \"mart_metric_bridge.metric\", \"NativeReferenceName\": \"metric\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"f\"}}, \"Property\": \"definition\"}, \"Name\": \"mart_metric_bridge.definition\", \"NativeReferenceName\": \"definition\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"f\"}}, \"Property\": \"window\"}, \"Name\": \"mart_metric_bridge.window\", \"NativeReferenceName\": \"window\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"f\"}}, \"Property\": \"value\"}, \"Name\": \"mart_metric_bridge.value\", \"NativeReferenceName\": \"value\"}]}, \"drillFilterOtherVisuals\": true}}",
+          "filters": "[]"
+        }
+      ],
+      "config": "{}",
+      "displayOption": 1,
+      "width": 1280,
+      "height": 720
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+table mart_product_performance
+	lineageTag: 91a80ec6-1c76-4b17-98ea-f2b26b0fef86
+
+	column product_key
+		dataType: string
+		lineageTag: 44c00c11-23e0-46dd-b3ae-53e16f62e967
+		summarizeBy: none
+		sourceColumn: product_key
+
+	column category_en
+		dataType: string
+		lineageTag: 7e177056-1009-486f-b3d1-2df262492682
+		summarizeBy: none
+		sourceColumn: category_en
+
+	column revenue
+		dataType: double
+		lineageTag: 40112f99-6d24-4e2b-bdb2-bdf765361c13
+		summarizeBy: sum
+		sourceColumn: revenue
+
+	column units_sold
+		dataType: int64
+		lineageTag: 972f6235-c89c-45f5-a6e7-ddcc9f43ad57
+		summarizeBy: sum
+		sourceColumn: units_sold
+
+	column orders
+		dataType: int64
+		lineageTag: ed31c775-ab49-4af3-9fa7-24787070d3a7
+		summarizeBy: sum
+		sourceColumn: orders
+
+	column avg_price
+		dataType: double
+		lineageTag: ea4cc00b-ce06-4db3-a250-329b4fc74215
+		summarizeBy: sum
+		sourceColumn: avg_price
+
+	column avg_freight
+		dataType: double
+		lineageTag: 7cd5efa2-023a-4e8f-875f-4e05d8346d08
+		summarizeBy: sum
+		sourceColumn: avg_freight
+
+	column avg_review_score
+		dataType: double
+		lineageTag: 282e370a-fc79-4cd5-af73-648ac15dd839
+		summarizeBy: sum
+		sourceColumn: avg_review_score
+
+	column late_rate_pct
+		dataType: double
+		lineageTag: 730b87b2-ee36-4528-849b-f358a1cc4f10
+		summarizeBy: sum
+		sourceColumn: late_rate_pct
+
+	column revenue_rank
+		dataType: int64
+		lineageTag: 856843cc-543a-42bc-8bd1-98dd98615e30
+		summarizeBy: sum
+		sourceColumn: revenue_rank
+
+	column cumulative_revenue_pct
+		dataType: double
+		lineageTag: 69d9291f-ce78-424a-ab9f-61a70e99ef04
+		summarizeBy: sum
+		sourceColumn: cumulative_revenue_pct
+
+	partition mart_product_performance = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "/mart_product_performance.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"product_key", type text}, {"category_en", type text}, {"revenue", type number}, {"units_sold", Int64.Type}, {"orders", Int64.Type}, {"avg_price", type number}, {"avg_freight", type number}, {"avg_review_score", type number}, {"late_rate_pct", type number}, {"revenue_rank", Int64.Type}, {"cumulative_revenue_pct", type number}})
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

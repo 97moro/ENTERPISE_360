@@ -1,0 +1,45 @@
+# Local source downloads are large and remain available through the documented
+# downloader. Synthetic inputs are intentionally kept in version control: the
+# V3 warehouse loader needs the imported CSV/CSV.GZ source tables.
+data/raw/*.csv
+data/raw/*.part
+data/raw/*.invalid*
+# Recovered row-level/derived extracts are local backups, not release inputs.
+data/external/recovered_from_43/
+data/processed/
+data/interim/
+# Per-customer/order evaluation exports are derived from public-source records.
+models/*/test_scores.csv
+models/customer_segmentation/customer_assignments.csv
+# Generated deck retains historical author metadata; regenerate for publication.
+presentation/ENTERPRISE_360_V2_DECK.pptx
+audit_phase1.txt
+
+# Local configuration and Python/build artefacts
+.env
+.env.*
+!.env.example
+!deploy/.env.example
+deploy/.env
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+*.log
+
+# Notebook and operating-system artefacts
+.ipynb_checkpoints/
+.DS_Store
+Thumbs.db
+__pycache__/
+*.pyc
+.venv/
+.DS_Store
+.ipynb_checkpoints/
+*.log

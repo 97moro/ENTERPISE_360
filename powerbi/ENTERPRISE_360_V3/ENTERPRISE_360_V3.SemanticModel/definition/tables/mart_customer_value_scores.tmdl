@@ -1,0 +1,56 @@
+table mart_customer_value_scores
+	lineageTag: 85e557bf-354b-46f2-a68b-5f6845c42b38
+
+	column customer_key
+		dataType: string
+		lineageTag: ac37ea84-c23c-45dc-bf88-2628d41e58a7
+		summarizeBy: none
+		sourceColumn: customer_key
+
+	column first_order_ts
+		dataType: string
+		lineageTag: 0573a1c8-4ffb-4364-9808-ab34b15e09bc
+		summarizeBy: none
+		sourceColumn: first_order_ts
+
+	column customer_state
+		dataType: string
+		lineageTag: 09e7ddd9-9141-4cde-967b-5b1290e43705
+		summarizeBy: none
+		sourceColumn: customer_state
+
+	column first_category
+		dataType: string
+		lineageTag: c5c9324e-7d95-49e8-ae57-6d5d8dede74a
+		summarizeBy: none
+		sourceColumn: first_category
+
+	column p_repeat
+		dataType: double
+		lineageTag: d1fb4ff4-be4f-46cd-8b2f-cda88863e719
+		summarizeBy: sum
+		sourceColumn: p_repeat
+
+	column expected_180d_value
+		dataType: double
+		lineageTag: 7e9b4c46-2fe9-4089-821f-82350a56e9bc
+		summarizeBy: sum
+		sourceColumn: expected_180d_value
+
+	column actual_180d_value
+		dataType: double
+		lineageTag: 1224f900-ea9d-4066-8f99-b9e061f68ed8
+		summarizeBy: sum
+		sourceColumn: actual_180d_value
+
+	partition mart_customer_value_scores = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "/mart_customer_value_scores.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"customer_key", type text}, {"first_order_ts", type text}, {"customer_state", type text}, {"first_category", type text}, {"p_repeat", type number}, {"expected_180d_value", type number}, {"actual_180d_value", type number}})
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

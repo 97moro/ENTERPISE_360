@@ -1,0 +1,115 @@
+{
+  "name": "ENTERPRISE 360 V3",
+  "dataColors": [
+    "#0F9D76",
+    "#14B8A6",
+    "#0B2B33",
+    "#C9A227",
+    "#B3423F",
+    "#5B6B73",
+    "#7C9AA3",
+    "#D9B26F"
+  ],
+  "foreground": "#0B2B33",
+  "foregroundNeutralSecondary": "#5B6B73",
+  "background": "#FFFFFF",
+  "backgroundLight": "#FAF8F3",
+  "backgroundNeutral": "#E6E1D6",
+  "tableAccent": "#0F9D76",
+  "good": "#0F9D76",
+  "neutral": "#C9A227",
+  "bad": "#B3423F",
+  "maximum": "#0B2B33",
+  "center": "#14B8A6",
+  "minimum": "#FAF8F3",
+  "textClasses": {
+    "title": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 14,
+      "color": "#0B2B33"
+    },
+    "header": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 12,
+      "color": "#0B2B33"
+    },
+    "label": {
+      "fontFace": "Segoe UI",
+      "fontSize": 9,
+      "color": "#5B6B73"
+    },
+    "callout": {
+      "fontFace": "Segoe UI Light",
+      "fontSize": 28,
+      "color": "#0B2B33"
+    }
+  },
+  "visualStyles": {
+    "*": {
+      "*": {
+        "background": [
+          {
+            "show": true,
+            "color": {
+              "solid": {
+                "color": "#FFFFFF"
+              }
+            },
+            "transparency": 0
+          }
+        ],
+        "border": [
+          {
+            "show": true,
+            "color": {
+              "solid": {
+                "color": "#E6E1D6"
+              }
+            },
+            "radius": 8
+          }
+        ],
+        "visualHeader": [
+          {
+            "show": false
+          }
+        ],
+        "title": [
+          {
+            "fontSize": 12,
+            "fontFamily": "Segoe UI Semibold",
+            "fontColor": {
+              "solid": {
+                "color": "#0B2B33"
+              }
+            },
+            "alignment": "left"
+          }
+        ]
+      }
+    },
+    "page": {
+      "*": {
+        "background": [
+          {
+            "color": {
+              "solid": {
+                "color": "#FAF8F3"
+              }
+            },
+            "transparency": 0
+          }
+        ],
+        "outspace": [
+          {
+            "color": {
+              "solid": {
+                "color": "#FAF8F3"
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

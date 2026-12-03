@@ -1,0 +1,7 @@
+{
+  "candidate": "hgb_v1_features",
+  "cv_mean_roc_auc": 0.6387,
+  "holdout_roc_auc": 0.7368,
+  "alert_precision_pct": 18.8,
+  "alert_recall_pct": 30.8
+}

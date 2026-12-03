@@ -1,0 +1,44 @@
+table dim_geo
+	lineageTag: 1ee28189-e102-4a9c-8a39-3a8e7f8891e1
+
+	column zip_prefix
+		dataType: int64
+		lineageTag: e0fca7f8-f88c-464b-bba8-3669bd1b730b
+		summarizeBy: sum
+		sourceColumn: zip_prefix
+
+	column lat
+		dataType: double
+		lineageTag: 6ea1d9f4-b392-4ba2-9913-0ef6f73ac12b
+		summarizeBy: sum
+		sourceColumn: lat
+
+	column lng
+		dataType: double
+		lineageTag: 04abc6bb-30f7-47ae-b6d9-b174e970a87d
+		summarizeBy: sum
+		sourceColumn: lng
+
+	column state
+		dataType: string
+		lineageTag: eff95eec-8c9d-4552-b62e-d70b9679eebe
+		summarizeBy: none
+		sourceColumn: state
+
+	column points
+		dataType: int64
+		lineageTag: 91ce1011-f34a-471e-9df4-307f42ae71fe
+		summarizeBy: sum
+		sourceColumn: points
+
+	partition dim_geo = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "/dim_geo.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"zip_prefix", Int64.Type}, {"lat", type number}, {"lng", type number}, {"state", type text}, {"points", Int64.Type}})
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
