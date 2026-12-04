@@ -31,7 +31,7 @@ seller_events AS (
     JOIN warehouse.fact_orders o ON o.order_id = so.order_id
 ),
 seller_prior AS (
-    SELECT order_id,
+    SELECT order_id, seller_key,
            count(*) FILTER (WHERE is_late IS NOT NULL) OVER w AS seller_prior_orders,
            avg(is_late::int) OVER w                           AS seller_prior_late_rate,
            avg(delivery_days) OVER w                          AS seller_prior_delivery_days,
@@ -39,6 +39,18 @@ seller_prior AS (
     FROM seller_events
     WINDOW w AS (PARTITION BY seller_key ORDER BY purchase_ts, order_id
                  ROWS BETWEEN UNBOUNDED PRECEDING AND 1 PRECEDING)
+),
+main_seller AS (
+    -- One representative seller per order: the seller of the highest-price
+    -- line, the same definition fact_orders uses for seller_state_main.
+    -- seller_prior is per (order, seller), so joining it on order_id alone
+    -- fans out to one mart row per seller (1,338 duplicate orders) and the
+    -- "prior" columns stop meaning one thing. Joining on the main seller
+    -- keeps the mart at one row per order.
+    SELECT order_id,
+           (array_agg(seller_key ORDER BY price DESC NULLS LAST))[1] AS seller_key
+    FROM warehouse.fact_order_items
+    GROUP BY 1
 ),
 customer_prior AS (
     SELECT order_id,
@@ -89,6 +101,7 @@ SELECT f.order_id,
        round(coalesce(d.distance_km, 0)::numeric, 1)                     AS distance_km,
        round((f.freight_revenue / nullif(d.distance_km, 0))::numeric, 4) AS freight_per_km,
        (d.distance_km IS NULL OR d.distance_km < 1)                      AS no_geo_match,
+       m.seller_key                                                      AS seller_key_main,
        coalesce(sp.seller_prior_orders, 0)                               AS seller_prior_orders,
        sp.seller_prior_late_rate,
        sp.seller_prior_delivery_days,
@@ -100,7 +113,8 @@ SELECT f.order_id,
        coalesce(cat.category_prior_orders, 0)                            AS category_prior_orders
 FROM marts.mart_delivery_features f
 LEFT JOIN item_distance  d  ON d.order_id  = f.order_id
-LEFT JOIN seller_prior   sp ON sp.order_id = f.order_id
+LEFT JOIN main_seller    m  ON m.order_id  = f.order_id
+LEFT JOIN seller_prior   sp ON sp.order_id = f.order_id AND sp.seller_key = m.seller_key
 LEFT JOIN customer_prior cp ON cp.order_id = f.order_id
 LEFT JOIN route_prior    rp ON rp.order_id = f.order_id
 LEFT JOIN category_prior cat ON cat.order_id = f.order_id;

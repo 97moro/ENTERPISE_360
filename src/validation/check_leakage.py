@@ -110,33 +110,39 @@ def check_script_features() -> list[dict]:
 
 
 def check_causal_history(sample: int = 25) -> list[dict]:
-    """Recompute seller_prior_late_rate from the fact tables for sampled orders."""
+    """Recompute seller_prior_late_rate from the fact tables for sampled orders.
+
+    The mart carries the history of the order's main seller only (see
+    database/marts/04_ml_features_v2.sql), so the recomputation uses that
+    same seller - pooling every seller on the order would count a different
+    history and fail on multi-seller orders. The "prior" boundary matches
+    the window function exactly: an earlier order is one with an earlier
+    purchase_ts, or the same purchase_ts and a smaller order_id.
+    """
     sample_sql = f"""
-        SELECT order_id, purchase_ts, seller_prior_orders, seller_prior_late_rate
+        SELECT order_id, purchase_ts, seller_key_main, seller_prior_orders, seller_prior_late_rate
         FROM marts.mart_delivery_features_v2
         WHERE seller_prior_orders >= 5
+          AND seller_key_main IS NOT NULL
         ORDER BY random() LIMIT {sample}
     """
     df = db.to_df(sample_sql)
     mismatches = []
     for row in df.itertuples(index=False):
-        # DISTINCT (order_id, seller_key) first: a seller with three lines on one
+        # One row per order for this seller: a seller with three lines on one
         # order must count as one prior order, exactly like the mart does.
         recomputed = db.to_df(f"""
-            WITH seller_of_order AS (
-                SELECT DISTINCT order_id, seller_key FROM warehouse.fact_order_items
-                WHERE order_id = '{row.order_id}'
-            ),
-            seller_orders AS (
-                SELECT DISTINCT i.order_id, i.seller_key, o.purchase_ts, o.is_late
+            WITH seller_orders AS (
+                SELECT DISTINCT i.order_id, o.purchase_ts, o.is_late
                 FROM warehouse.fact_order_items i
                 JOIN warehouse.fact_orders o ON o.order_id = i.order_id
-                JOIN seller_of_order so ON so.seller_key = i.seller_key
+                WHERE i.seller_key = '{row.seller_key_main}'
             )
             SELECT count(*) FILTER (WHERE is_late IS NOT NULL) AS prior_orders,
                    avg(is_late::int) AS prior_rate
             FROM seller_orders
             WHERE purchase_ts < TIMESTAMP '{row.purchase_ts}'
+               OR (purchase_ts = TIMESTAMP '{row.purchase_ts}' AND order_id < '{row.order_id}')
         """)
         prior_orders = int(recomputed["prior_orders"].iloc[0])
         prior_rate = recomputed["prior_rate"].iloc[0]

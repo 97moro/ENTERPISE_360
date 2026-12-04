@@ -764,9 +764,13 @@ def main() -> None:
     payload = json.dumps(data, separators=(",", ":"), default=str)
     html = HTML.replace("__DATA__", payload)
     OUT.parent.mkdir(parents=True, exist_ok=True)
-    OUT.write_text(html)
+    # Explicit UTF-8: the template carries non-ASCII characters (·, –, —) and
+    # the default locale encoding wrote them as Windows-1252 bytes on one
+    # machine, which made the committed dashboards/index.html invalid UTF-8
+    # even though it declares charset="utf-8".
+    OUT.write_text(html, encoding="utf-8")
     LEGACY.parent.mkdir(parents=True, exist_ok=True)
-    LEGACY.write_text(html)
+    LEGACY.write_text(html, encoding="utf-8")
     size_mb = OUT.stat().st_size / 1e6
     print(f"wrote {OUT.relative_to(ROOT)} ({size_mb:.2f} MB)")
     print(f"wrote {LEGACY.relative_to(ROOT)}")
