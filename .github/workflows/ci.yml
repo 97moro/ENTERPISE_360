@@ -39,8 +39,16 @@ jobs:
       - name: Train models
         run: make models
 
-      - name: Tests
-        run: python -m unittest discover -s tests -v
-
+      # The dashboard and the Power BI export are built BEFORE the tests:
+      # the tests read the freshly built dashboards/index.html (the committed
+      # copy was written with a Windows-1252 encoding and is not valid UTF-8)
+      # and the exported CSVs in data/processed/powerbi/ (gitignored, so the
+      # export has to run in CI for the Power BI reference test to pass).
       - name: Build dashboard
         run: python -m dashboards.build_dashboard
+
+      - name: Export Power BI tables
+        run: python -m src.visualization.export_powerbi
+
+      - name: Tests
+        run: python -m unittest discover -s tests -v
