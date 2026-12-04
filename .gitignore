@@ -26,6 +26,15 @@ venv/
 __pycache__/
 *.py[cod]
 *.egg-info/
+.pgdata/
+pgdata/
+*.sqlite
+*.sqlite3
+*.db
+*.pem
+*.key
+*.p12
+*.pfx
 .pytest_cache/
 .mypy_cache/
 .ruff_cache/

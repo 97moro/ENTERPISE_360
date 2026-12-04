@@ -16,12 +16,23 @@ service.
 
 ![Executive dashboard](docs/img/dashboard_executive.png)
 
+## Navigation
+
+- [See it in two minutes](#see-it-in-two-minutes)
+- [V2 upgrade](#v2---client-ready-upgrade)
+- [V3 integration](#v3---project-a-merged-in-2-dec-2026)
+- [Architecture](#architecture)
+- [Quick start](#quick-start)
+- [Models](#models)
+- [Screenshots and portfolio use](#screenshots-and-portfolio-use)
+- [Author](#author)
+
 ## See it in two minutes
 
 You do not need to download the Olist dataset to see the result. The finished
 dashboard is committed to the repo as one static file, `dashboards/executive/index.html`.
 
-- **Live page (GitHub Pages):** https://97moro.github.io/ENTERPISE_360/ (works once Pages is enabled for the repo, see `.github/workflows/pages.yml`).
+- **GitHub Pages target:** https://97moro.github.io/ENTERPISE_360/ (deployment availability depends on repository Pages settings and a successful workflow run; see [pages.yml](.github/workflows/pages.yml)).
 - **One command, locally:** after cloning, run
 
   ```bash
@@ -49,7 +60,7 @@ What changed, in one screen:
 | Sales forecast | GBM vs last value | 5 candidates over 4 windows: a **4-week mean** ships |
 | Demand forecast | "9/10 beat baseline" | 3/10 survive rolling origin: corrected |
 | Validation | none | 22 reconciliation checks, 12 leakage checks, 13 notebooks re-run |
-| Tests | 14 | 38 (data quality, API, dashboard, SQL, models) |
+| Tests | 14 baseline | 38 test functions in the V2 validation report |
 | Security | SQL injection in one endpoint | parameterised everywhere, key option, whitelisted export |
 | Deployment | none | Dockerfile, compose stack, logging, health and readiness |
 | Power BI | spec with a broken relationship | validated relationships, 40+ DAX measures, theme, 8 page specs |
@@ -87,15 +98,17 @@ report.
 New in V3: five marts (`mart_financial_pnl`, `mart_inventory_health`,
 `mart_carrier_performance`, `mart_data_quality`, `mart_metric_bridge`), a ledger
 P&L, an Inventory intelligence page in the app, a 16-check Data Quality Centre,
-a full Power BI project (PBIP, 8 pages), and 15 V3-specific tests. The latest
-recorded audit reports 66 tests passing; see
+a full Power BI project (PBIP, 8 pages), and 15 V3-specific test functions.
+The earlier final audit recorded **66 test functions, 66/66 passed**; see
 [`docs/archive/FINAL_AUDIT_REPORT.md`](docs/archive/FINAL_AUDIT_REPORT.md) for its evidence and limitations.
+It is a historical audit result, not a claim for the current rerun. Test counts
+in this table describe test functions, not independent suites or executed/passed checks.
 
 | | V2 | V3 |
 |---|---|---|
 | SQL queries | 34 | 40 |
 | Marts | 25 | 30 |
-| Tests | 38 | 66 |
+| Test functions | 38 (V2 report) | 66 (V3 audit record) |
 | Synthetic tables | 3 | 7 (registered, flagged) |
 | Power BI | specs + DAX + theme | PBIP project: 29 tables, 22 measures, 8 pages |
 | Financials | contribution model | + order-level ledger P&L (synthetic costs, real revenue) |
